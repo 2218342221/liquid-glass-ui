@@ -1022,24 +1022,29 @@
   background: var(--lg-divider);
 }
 
-/* ---------- NavigationRail & NavigationDrawer (Apple macOS 27 Floating Liquid Glass) ---------- */
+/* ---------- NavigationRail & NavigationDrawer (Apple macOS 27 / visionOS Floating Ornament) ---------- */
 .lg-nav-rail {
   position: relative;
-  width: 88px;
+  width: 64px;
   flex-shrink: 0;
   height: calc(100% - 28px);
   margin: 14px 0 14px 14px;
-  border-radius: 34px;
+  border-radius: 32px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 12px 8px;
-  gap: 10px;
+  padding: 10px 6px;
+  gap: 8px;
   background: var(--lg-glass-pill);
   backdrop-filter: blur(var(--lg-blur)) saturate(calc(var(--lg-sat) + 18%));
   -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(calc(var(--lg-sat) + 18%));
   box-shadow: var(--lg-shadow), var(--lg-inner-rim);
   z-index: 30;
+}
+
+.lg-nav-rail[data-labeled="true"] {
+  width: 96px;
+  border-radius: 30px;
 }
 
 .lg-nav-rail::after {
@@ -1062,50 +1067,55 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
   width: 100%;
   padding: 2px 0;
 }
 
-/* Morphing Vertical Liquid Glass Droplet Indicator */
+/* Morphing Vertical Circular Liquid Glass Droplet Indicator */
 .lg-nav-rail-indicator {
   position: absolute;
   left: 50%;
   top: 0;
-  width: 72px;
-  border-radius: 18px;
+  width: 46px;
+  border-radius: 9999px;
   background: var(--lg-thumb-bg);
   box-shadow:
     0 6px 18px rgba(10, 18, 36, 0.16),
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.72),
-    inset 0 -1px 0.5px rgba(255, 255, 255, 0.14);
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.78),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.16);
   transition: transform 0.36s var(--lg-spring-snappy), height 0.36s var(--lg-spring-snappy), opacity 0.2s ease;
   pointer-events: none;
   z-index: 0;
 }
 
+.lg-nav-rail[data-labeled="true"] .lg-nav-rail-indicator {
+  width: 80px;
+  border-radius: 18px;
+}
+
 :root[data-lg-theme="dark"] .lg-nav-rail-indicator,
 :root[data-lg-theme="tinted"] .lg-nav-rail-indicator {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.1) 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.11) 100%);
   box-shadow:
-    0 8px 22px rgba(0, 0, 0, 0.34),
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.38),
+    0 8px 22px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.42),
     inset 0 -1px 0.5px rgba(255, 255, 255, 0.06);
 }
 
 .lg-nav-rail-item {
   position: relative;
   z-index: 1;
-  width: 72px;
-  min-height: 50px;
+  width: 46px;
+  height: 46px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  padding: 6px 4px;
+  gap: 3px;
+  padding: 0;
   border: none;
-  border-radius: 18px;
+  border-radius: 9999px;
   background: transparent;
   color: var(--lg-text-secondary);
   cursor: pointer;
@@ -1113,8 +1123,21 @@
   font-size: 10px;
   font-weight: 500;
   white-space: nowrap;
-  letter-spacing: -0.01em;
   transition: color 0.18s ease, background 0.16s ease, transform 0.16s var(--lg-spring-snappy);
+}
+
+.lg-nav-rail[data-labeled="true"] .lg-nav-rail-item {
+  width: 80px;
+  height: auto;
+  min-height: 50px;
+  padding: 6px 4px;
+  border-radius: 18px;
+}
+
+.lg-nav-rail-label {
+  max-width: 74px;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .lg-nav-rail-item:hover:not([aria-current="page"]) {
@@ -1242,13 +1265,30 @@
   box-shadow: 0 2px 10px rgba(10, 18, 36, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.32);
 }
 
-/* ---------- Table ---------- */
+/* ---------- Table (macOS 27 Frosted Glass Inset Table — No Heavy Gray Header Slab) ---------- */
 .lg-table-wrap {
+  position: relative;
   width: 100%;
-  border-radius: 18px;
+  border-radius: 22px;
   overflow: hidden;
-  border: 1px solid var(--lg-border-subtle);
-  background: var(--lg-glass-elevated);
+  background: var(--lg-glass-bg);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  box-shadow: var(--lg-shadow-sm), var(--lg-inner-rim);
+}
+
+.lg-table-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: var(--lg-fresnel-rim);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
 }
 
 .lg-table {
@@ -1259,19 +1299,22 @@
 
 .lg-table th {
   text-align: left;
-  padding: 12px 18px;
-  font-size: 12px;
+  padding: 14px 20px 10px;
+  font-size: 11px;
   font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--lg-text-tertiary);
   border-bottom: 1px solid var(--lg-divider);
-  background: var(--lg-control-fill);
+  background: transparent;
 }
 
 .lg-table td {
-  padding: 13px 18px;
+  padding: 15px 20px;
   border-bottom: 1px solid var(--lg-divider);
   color: var(--lg-text-secondary);
   vertical-align: middle;
+  transition: background 0.14s ease, color 0.14s ease;
 }
 
 .lg-table tbody tr:last-child td {
@@ -1286,59 +1329,95 @@
 .lg-table code {
   font-family: var(--lg-font-mono);
   font-size: 12px;
-  padding: 2px 7px;
-  border-radius: 6px;
+  padding: 3px 8px;
+  border-radius: 8px;
   background: var(--lg-control-fill);
+  border: 1px solid var(--lg-divider);
   color: var(--lg-text-primary);
 }
 
-/* ---------- CodeBlock ---------- */
+/* ---------- CodeBlock (Xcode 27 Liquid Glass Code Card) ---------- */
 .lg-codeblock {
-  border-radius: 18px;
+  position: relative;
+  border-radius: 22px;
   overflow: hidden;
-  background: #0b0e17;
-  color: #dbe8ff;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(14, 17, 25, 0.78);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  color: #e6edf7;
+  box-shadow: var(--lg-shadow-sm), inset 0 1px 0.5px rgba(255, 255, 255, 0.2);
+}
+
+.lg-codeblock::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: var(--lg-fresnel-rim);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
 }
 
 .lg-codeblock-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 9px 14px;
-  background: rgba(255, 255, 255, 0.045);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 11px 16px;
+  background: rgba(255, 255, 255, 0.035);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.075);
   font-family: var(--lg-font-mono);
-  font-size: 11.5px;
-  color: rgba(219, 232, 255, 0.68);
+  font-size: 12px;
+  color: rgba(230, 237, 247, 0.72);
+}
+
+.lg-codeblock-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .lg-codeblock pre {
   margin: 0;
-  padding: 16px 18px;
+  padding: 18px 20px;
   overflow-x: auto;
   font-family: var(--lg-font-mono);
   font-size: 12.5px;
-  line-height: 1.6;
+  line-height: 1.68;
   user-select: text;
 }
 
+.lg-tok-kw { color: #fc5fa3; font-weight: 500; }
+.lg-tok-str { color: #fc6a5d; }
+.lg-tok-type { color: #6bdfff; }
+.lg-tok-var { color: #d0a8ff; }
+.lg-tok-num { color: #d9c97c; }
+.lg-tok-comment { color: #6c7986; font-style: italic; }
+
 .lg-codeblock-copy {
-  height: 26px;
-  padding: 0 10px;
+  height: 28px;
+  padding: 0 12px;
   border-radius: var(--lg-radius-pill);
   border: 1px solid rgba(255, 255, 255, 0.16);
   background: rgba(255, 255, 255, 0.08);
-  color: #e6f0ff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  color: #f0f5ff;
   font-family: var(--lg-font-sans);
   font-size: 11.5px;
   font-weight: 550;
   cursor: pointer;
-  transition: background 0.15s ease;
+  transition: background 0.15s ease, transform 0.14s var(--lg-spring-snappy);
 }
 
 .lg-codeblock-copy:hover {
   background: rgba(255, 255, 255, 0.16);
+}
+
+.lg-codeblock-copy:active {
+  transform: scale(0.95);
 }
 
 /* ---------- Select ---------- */

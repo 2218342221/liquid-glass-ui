@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Alert, Badge, Breadcrumb, Button, CodeBlock, Table, Tabs, useToast } from "@liquid-glass/react";
+import { Alert, Badge, Breadcrumb, CodeBlock, Table, Tabs, useToast } from "@liquid-glass/react";
 import { COMPONENT_CATALOG, type ComponentDoc } from "../data/catalog";
 
 type DetailTab = "overview" | "specs" | "guidelines" | "accessibility";
@@ -170,19 +170,25 @@ export function ComponentDetailPage({
                 <div className="m3-playground">
                   <div className={`m3-playground-stage ${stageBg}`}>
                     {doc.renderPlayground()}
-                  </div>
-                  <div className="m3-playground-bar">
-                    <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                      <span style={{ fontSize: 12, color: "var(--site-text-3)" }}>Backdrop:</span>
-                      {(["stage-bg-tahoe", "stage-bg-sierra", "stage-bg-pacific", "stage-bg-aurora"] as const).map((bg) => (
-                        <Button
-                          key={bg}
-                          size="sm"
-                          variant={stageBg === bg ? "primary" : "glass"}
-                          onClick={() => setStageBg(bg)}
-                        >
-                          {bg.replace("stage-bg-", "")}
-                        </Button>
+                    <div className="m3-playground-dock" role="group" aria-label="Stage wallpaper">
+                      {(
+                        [
+                          { bg: "stage-bg-tahoe", name: "Tahoe", swatch: "linear-gradient(135deg,#4ec5ff,#ff8b78)" },
+                          { bg: "stage-bg-sierra", name: "Sierra", swatch: "linear-gradient(135deg,#ff7a59,#c454ff)" },
+                          { bg: "stage-bg-pacific", name: "Pacific", swatch: "linear-gradient(135deg,#34e8c4,#185eb6)" },
+                          { bg: "stage-bg-aurora", name: "Aurora", swatch: "linear-gradient(135deg,#161d46,#31d2ff)" },
+                        ] as const
+                      ).map((opt) => (
+                        <button
+                          key={opt.bg}
+                          type="button"
+                          title={opt.name}
+                          aria-label={`${opt.name} backdrop`}
+                          className="m3-wp-orb"
+                          data-active={stageBg === opt.bg ? "true" : "false"}
+                          style={{ background: opt.swatch }}
+                          onClick={() => setStageBg(opt.bg)}
+                        />
                       ))}
                     </div>
                   </div>
@@ -199,9 +205,18 @@ export function ComponentDetailPage({
                 <Table
                   rows={availabilityRows}
                   columns={[
-                    { key: "type", header: "Type", render: (r) => r.type },
+                    { key: "type", header: "Type", render: (r) => <strong style={{ fontWeight: 550, color: "var(--lg-text-primary)" }}>{r.type}</strong> },
                     { key: "res", header: "Resource", render: (r) => <code>{r.resource}</code> },
-                    { key: "st", header: "Status", render: (r) => <Badge tone={r.tone}>{r.status}</Badge> },
+                    {
+                      key: "st",
+                      header: "Status",
+                      render: (r) => (
+                        <Badge>
+                          <span className={`m3-status-dot ${r.tone}`} aria-hidden="true" />
+                          <span>{r.status}</span>
+                        </Badge>
+                      ),
+                    },
                   ]}
                 />
               </section>
