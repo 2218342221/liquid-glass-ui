@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 export interface TabItem<T extends string> {
   id: T;
@@ -15,6 +15,26 @@ export interface TabsProps<T extends string> {
 
 export function Tabs<T extends string>({ items, value, onChange, className }: TabsProps<T>) {
   const refs = useRef<Map<T, HTMLButtonElement>>(new Map());
+  const [indicator, setIndicator] = useState<{ left: number; width: number; ready: boolean }>({
+    left: 0,
+    width: 0,
+    ready: false,
+  });
+
+  const measure = useCallback(() => {
+    const el = refs.current.get(value);
+    if (!el) return;
+    setIndicator({ left: el.offsetLeft, width: el.offsetWidth, ready: el.offsetWidth > 0 });
+  }, [value]);
+
+  useLayoutEffect(() => {
+    measure();
+  }, [measure, items]);
+
+  useEffect(() => {
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [measure]);
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     const idx = items.findIndex((i) => i.id === value);
@@ -34,6 +54,13 @@ export function Tabs<T extends string>({ items, value, onChange, className }: Ta
 
   return (
     <div role="tablist" className={className ? `lg-tabs-bar ${className}` : "lg-tabs-bar"} onKeyDown={onKeyDown}>
+      {indicator.ready && (
+        <div
+          className="lg-tabs-indicator"
+          aria-hidden="true"
+          style={{ width: indicator.width, transform: `translateX(${indicator.left - 5}px)` }}
+        />
+      )}
       {items.map((item) => {
         const selected = item.id === value;
         return (

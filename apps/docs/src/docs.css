@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Liquid Glass UI — M3-Grade Editorial Design System Website
-   Combines m3.material.io editorial clarity & information architecture
-   with Apple macOS 27 Liquid Glass optical showcase stages.
+   Liquid Glass UI — Editorial Design System Docs Stylesheet
+   Zero dead classes; all app chrome, tables, alerts, code blocks & drawers
+   are 100% dogfooded from @liquid-glass/react.
    ========================================================================== */
 
 *,
@@ -15,49 +15,40 @@
 :root {
   --site-bg: #f4f6fb;
   --site-surface: #ffffff;
-  --site-surface-2: #eaedf5;
-  --site-rail-bg: rgba(255, 255, 255, 0.72);
-  --site-drawer-bg: rgba(248, 250, 255, 0.84);
   --site-border: rgba(15, 23, 42, 0.09);
   --site-text: #121318;
   --site-text-2: rgba(18, 19, 24, 0.66);
   --site-text-3: rgba(18, 19, 24, 0.44);
-  --site-rail-active: rgba(var(--lg-accent-rgb), 0.14);
   --site-hero-card: rgba(255, 255, 255, 0.86);
-  --site-anatomy-bg: #ffffff;
-  --site-anatomy-text: #141418;
+  --site-anatomy-dot: rgba(15, 23, 42, 0.08);
+  --site-callout-bg: #14161f;
+  --site-callout-fg: #ffffff;
 }
 
 :root[data-lg-theme="dark"] {
   --site-bg: #0e1015;
   --site-surface: #171921;
-  --site-surface-2: #20232e;
-  --site-rail-bg: rgba(20, 22, 30, 0.86);
-  --site-drawer-bg: rgba(17, 19, 26, 0.92);
-  --site-border: rgba(255, 255, 255, 0.085);
+  --site-border: rgba(255, 255, 255, 0.09);
   --site-text: #f2f4f8;
   --site-text-2: rgba(242, 244, 248, 0.68);
   --site-text-3: rgba(242, 244, 248, 0.42);
-  --site-rail-active: rgba(var(--lg-accent-rgb), 0.24);
   --site-hero-card: #181b24;
-  --site-anatomy-bg: #f6f7fb;
-  --site-anatomy-text: #141418;
+  --site-anatomy-dot: rgba(255, 255, 255, 0.08);
+  --site-callout-bg: #eef2ff;
+  --site-callout-fg: #12141c;
 }
 
 :root[data-lg-theme="tinted"] {
   --site-bg: #080e1f;
   --site-surface: color-mix(in srgb, var(--lg-accent) 10%, #10172b);
-  --site-surface-2: color-mix(in srgb, var(--lg-accent) 16%, #16203a);
-  --site-rail-bg: color-mix(in srgb, var(--lg-accent) 12%, rgba(12, 18, 36, 0.9));
-  --site-drawer-bg: color-mix(in srgb, var(--lg-accent) 9%, rgba(10, 16, 32, 0.94));
   --site-border: color-mix(in srgb, var(--lg-accent) 24%, rgba(255, 255, 255, 0.1));
   --site-text: #f4f7ff;
   --site-text-2: rgba(226, 236, 255, 0.72);
   --site-text-3: rgba(210, 226, 255, 0.46);
-  --site-rail-active: rgba(var(--lg-accent-rgb), 0.3);
   --site-hero-card: color-mix(in srgb, var(--lg-accent) 14%, #121a32);
-  --site-anatomy-bg: #f4f7ff;
-  --site-anatomy-text: #121520;
+  --site-anatomy-dot: color-mix(in srgb, var(--lg-accent) 24%, rgba(255, 255, 255, 0.08));
+  --site-callout-bg: #e8f1ff;
+  --site-callout-fg: #0e1526;
 }
 
 html,
@@ -72,9 +63,6 @@ body,
   overflow: hidden;
 }
 
-/* ==========================================================================
-   App Shell: 80px Navigation Rail + Optional 244px Drawer + Fluid Editorial Main
-   ========================================================================== */
 .m3-shell {
   position: relative;
   display: flex;
@@ -87,179 +75,6 @@ body,
     var(--site-bg);
 }
 
-/* Far-Left 80px Navigation Rail (Exact M3 Pattern) */
-.m3-rail {
-  width: 82px;
-  flex-shrink: 0;
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 14px 6px 16px;
-  gap: 8px;
-  background: var(--site-rail-bg);
-  backdrop-filter: blur(24px) saturate(160%);
-  -webkit-backdrop-filter: blur(24px) saturate(160%);
-  border-right: 1px solid var(--site-border);
-  z-index: 30;
-}
-
-.m3-rail-search {
-  width: 48px;
-  height: 48px;
-  border-radius: 16px;
-  border: 1px solid var(--site-border);
-  background: var(--site-surface-2);
-  color: var(--site-text);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  margin-bottom: 6px;
-  transition: transform 0.16s var(--lg-spring-snappy), background 0.16s ease;
-}
-
-.m3-rail-search:hover {
-  transform: scale(1.05);
-  background: var(--site-rail-active);
-}
-
-.m3-rail-nav {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  width: 100%;
-}
-
-.m3-rail-item {
-  width: 68px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 0;
-  border: none;
-  background: transparent;
-  color: var(--site-text-2);
-  cursor: pointer;
-  font-family: inherit;
-  font-size: 11px;
-  font-weight: 500;
-}
-
-.m3-rail-pill {
-  width: 56px;
-  height: 32px;
-  border-radius: 999px;
-  display: grid;
-  place-items: center;
-  transition: background 0.18s ease, color 0.18s ease, transform 0.18s var(--lg-spring-snappy);
-}
-
-.m3-rail-item:hover .m3-rail-pill {
-  background: var(--lg-control-fill);
-  color: var(--site-text);
-}
-
-.m3-rail-item[data-active="true"] {
-  color: var(--site-text);
-  font-weight: 600;
-}
-
-.m3-rail-item[data-active="true"] .m3-rail-pill {
-  background: var(--site-rail-active);
-  color: var(--lg-accent);
-  box-shadow: inset 0 0 0 1px rgba(var(--lg-accent-rgb), 0.38);
-}
-
-:root[data-lg-theme="dark"] .m3-rail-item[data-active="true"] .m3-rail-pill,
-:root[data-lg-theme="tinted"] .m3-rail-item[data-active="true"] .m3-rail-pill {
-  color: #93c9ff;
-}
-
-.m3-rail-footer {
-  margin-top: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-
-.m3-rail-circle {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 1px solid var(--site-border);
-  background: var(--site-surface);
-  color: var(--site-text);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  transition: transform 0.16s var(--lg-spring-snappy), background 0.16s ease;
-}
-
-.m3-rail-circle:hover {
-  transform: scale(1.06);
-  background: var(--site-surface-2);
-}
-
-/* Secondary Expandable Component Drawer (244px, Exact M3 Screenshot 3 Pattern) */
-.m3-drawer {
-  width: 244px;
-  flex-shrink: 0;
-  height: 100vh;
-  overflow-y: auto;
-  padding: 18px 12px 28px;
-  background: var(--site-drawer-bg);
-  border-right: 1px solid var(--site-border);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.m3-drawer::-webkit-scrollbar { width: 5px; }
-.m3-drawer::-webkit-scrollbar-thumb { background: rgba(128, 136, 152, 0.25); border-radius: 99px; }
-
-.m3-drawer-group {
-  font-size: 11px;
-  font-weight: 650;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--site-text-3);
-  padding: 14px 14px 6px;
-}
-
-.m3-drawer-item {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 9px 14px;
-  border: none;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--site-text-2);
-  font-family: inherit;
-  font-size: 13.5px;
-  font-weight: 500;
-  cursor: pointer;
-  text-align: left;
-  transition: background 0.15s ease, color 0.15s ease;
-}
-
-.m3-drawer-item:hover {
-  background: var(--lg-control-fill);
-  color: var(--site-text);
-}
-
-.m3-drawer-item[data-active="true"] {
-  background: var(--site-rail-active);
-  color: var(--site-text);
-  font-weight: 600;
-  box-shadow: inset 0 0 0 1px rgba(var(--lg-accent-rgb), 0.34);
-}
-
-/* Main Fluid Editorial Scroll Canvas */
 .m3-main {
   flex: 1;
   min-width: 0;
@@ -278,7 +93,7 @@ body,
 }
 
 /* ==========================================================================
-   Iconic M3 50/50 Split Hero Banner (Typography Card + Liquid Glass Visual Stage)
+   50/50 Split Hero Banner (Typography Card + Liquid Glass Visual Stage)
    ========================================================================== */
 .m3-hero-split {
   display: grid;
@@ -360,7 +175,7 @@ body,
 }
 
 /* ==========================================================================
-   Editorial Sections, Bento Cards & Component 4-Tab Architecture
+   Editorial Sections, Bento Cards & Component Detail Layout
    ========================================================================== */
 .m3-section {
   margin-top: 56px;
@@ -438,7 +253,7 @@ body,
   color: var(--site-text-2);
 }
 
-/* M3 Component Detail Layout: Main Content + Sticky Right TOC */
+/* Main Content + Sticky Right TOC */
 .m3-doc-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 210px;
@@ -475,7 +290,7 @@ body,
   color: var(--lg-accent);
 }
 
-/* M3 Sparkle Bullet List (✦ ...) */
+/* Sparkle Bullet List */
 .m3-bullets {
   list-style: none;
   display: flex;
@@ -500,11 +315,13 @@ body,
   flex-shrink: 0;
 }
 
-/* M3 Numbered Anatomy Diagram Card */
+/* Adaptive HIG Architectural Dot-Grid Anatomy Card (Razor-Sharp Contrast in Dark, Light & Tinted!) */
 .m3-anatomy-card {
   border-radius: 24px;
-  background: var(--site-anatomy-bg);
-  color: var(--site-anatomy-text);
+  background-color: var(--site-surface);
+  background-image: radial-gradient(var(--site-anatomy-dot) 1px, transparent 1px);
+  background-size: 18px 18px;
+  color: var(--site-text);
   padding: 44px 32px;
   display: flex;
   flex-direction: column;
@@ -534,19 +351,13 @@ body,
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #181a22;
-  color: #fff;
+  background: var(--site-callout-bg);
+  color: var(--site-callout-fg);
   font-size: 11.5px;
   font-weight: 700;
   display: inline-grid;
   place-items: center;
   flex-shrink: 0;
-}
-
-:root[data-lg-theme="dark"] .m3-legend .m3-callout-num,
-:root[data-lg-theme="tinted"] .m3-legend .m3-callout-num {
-  background: #e5e8f2;
-  color: #11131a;
 }
 
 .m3-legend {
@@ -570,7 +381,7 @@ body,
   overflow: hidden;
   border: 1px solid var(--site-border);
   background: var(--site-surface);
-  margin-bottom: 36px;
+  margin-bottom: 24px;
 }
 
 .m3-playground-stage {
@@ -594,107 +405,11 @@ body,
   gap: 12px;
 }
 
-/* Tables (Specs / Availability / Accessibility) */
-.m3-table-wrap {
-  border-radius: 20px;
-  overflow: hidden;
-  border: 1px solid var(--site-border);
-  background: var(--site-surface);
-  margin-bottom: 36px;
-}
-
-.m3-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13.5px;
-}
-
-.m3-table th {
-  text-align: left;
-  padding: 13px 18px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--site-text-3);
-  border-bottom: 1px solid var(--site-border);
-  background: var(--site-surface-2);
-}
-
-.m3-table td {
-  padding: 14px 18px;
-  border-bottom: 1px solid var(--site-border);
-  color: var(--site-text-2);
-}
-
-.m3-table tr:last-child td {
-  border-bottom: none;
-}
-
-.m3-table code {
-  font-family: var(--lg-font-mono);
-  font-size: 12px;
-  padding: 2px 7px;
-  border-radius: 6px;
-  background: var(--site-surface-2);
-  color: var(--site-text);
-}
-
-/* Do / Don't Guideline Cards (Clean Uniform Contour — Zero Single-Side Color Stripes) */
 .m3-dodont-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   margin-bottom: 36px;
-}
-
-.m3-guideline-card {
-  border-radius: 20px;
-  padding: 24px;
-  border: 1px solid var(--site-border);
-  background: var(--site-surface);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.m3-guideline-head {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 14px;
-  font-weight: 650;
-  color: var(--site-text);
-}
-
-.m3-guideline-icon {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-
-.m3-guideline-icon.do {
-  background: rgba(52, 199, 89, 0.16);
-  color: #34c759;
-}
-
-.m3-guideline-icon.dont {
-  background: rgba(255, 69, 58, 0.16);
-  color: #ff5c52;
-}
-
-.m3-code-box {
-  font-family: var(--lg-font-mono);
-  font-size: 12.5px;
-  line-height: 1.6;
-  padding: 18px 20px;
-  border-radius: 18px;
-  background: #0b0e17;
-  color: #dbe8ff;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  overflow-x: auto;
-  white-space: pre;
 }
 
 @media (max-width: 1100px) {
@@ -704,7 +419,7 @@ body,
 }
 
 @media (max-width: 820px) {
-  .m3-drawer { display: none; }
+  .lg-nav-drawer { display: none; }
   .m3-bento-grid,
   .m3-bento-3,
   .m3-dodont-grid { grid-template-columns: 1fr; }

@@ -18,6 +18,19 @@ export interface SelectProps<T extends string = string> {
   className?: string;
 }
 
+function nextEnabledIndex<T extends string>(
+  options: ReadonlyArray<SelectOption<T>>,
+  start: number,
+  delta: 1 | -1
+): number {
+  const len = options.length;
+  for (let step = 1; step <= len; step++) {
+    const idx = (start + delta * step + len) % len;
+    if (!options[idx].disabled) return idx;
+  }
+  return start;
+}
+
 export function Select<T extends string = string>({
   label,
   value,
@@ -34,7 +47,7 @@ export function Select<T extends string = string>({
 
   useEffect(() => {
     if (!open) return;
-    const idx = Math.max(0, options.findIndex((o) => o.value === value));
+    const idx = Math.max(0, options.findIndex((o) => o.value === value && !o.disabled));
     setHighlightIdx(idx);
 
     const onDown = (e: MouseEvent) => {
@@ -56,11 +69,11 @@ export function Select<T extends string = string>({
     if (e.key === "ArrowDown") {
       e.preventDefault();
       if (!open) setOpen(true);
-      else setHighlightIdx((i) => (i + 1) % options.length);
+      else setHighlightIdx((i) => nextEnabledIndex(options, i, 1));
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
       if (!open) setOpen(true);
-      else setHighlightIdx((i) => (i - 1 + options.length) % options.length);
+      else setHighlightIdx((i) => nextEnabledIndex(options, i, -1));
     } else if (e.key === "Enter" && open) {
       e.preventDefault();
       const target = options[highlightIdx];
@@ -99,8 +112,10 @@ export function Select<T extends string = string>({
               disabled={opt.disabled}
               aria-selected={opt.value === value}
               className="lg-menu-item"
-              data-active={idx === highlightIdx || opt.value === value ? "true" : "false"}
-              onMouseEnter={() => setHighlightIdx(idx)}
+              data-active={idx === highlightIdx ? "true" : "false"}
+              onMouseEnter={() => {
+                if (!opt.disabled) setHighlightIdx(idx);
+              }}
               onClick={() => {
                 if (opt.disabled) return;
                 onChange(opt.value);

@@ -405,4 +405,37 @@ describe("@liquid-glass/react — Navigation, Overlays & Communication", () => {
     fireEvent.click(screen.getByText("Show Toast"));
     expect(screen.getByText("Saved!")).toBeTruthy();
   });
+
+  it("verifies Select skips disabled options on keyboard ArrowDown and NavigationDrawer uses inner scroll container", () => {
+    function Demo() {
+      const [sel, setSel] = useState("a");
+      return (
+        <div>
+          <Select
+            label="Mode"
+            value={sel}
+            onChange={setSel}
+            options={[
+              { value: "a", label: "First" },
+              { value: "b", label: "Locked", disabled: true },
+              { value: "c", label: "Third" },
+            ]}
+          />
+          <NavigationDrawer
+            activeId="i1"
+            onSelect={() => {}}
+            sections={[{ title: "Group", items: [{ id: "i1", label: "Item 1" }] }]}
+          />
+        </div>
+      );
+    }
+    const { container } = render(<Demo />);
+    const combo = screen.getByRole("combobox");
+    fireEvent.keyDown(combo, { key: "ArrowDown" }); // open
+    fireEvent.keyDown(combo, { key: "ArrowDown" }); // skips "Locked", lands on "Third"
+    fireEvent.keyDown(combo, { key: "Enter" });
+    expect(combo.textContent).toContain("Third");
+
+    expect(container.querySelector(".lg-nav-drawer > .lg-nav-drawer-scroll")).not.toBeNull();
+  });
 });
