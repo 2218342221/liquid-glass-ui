@@ -58,9 +58,9 @@ export function formatTokensCss(config: LiquidOpticalConfig, theme: LiquidTheme)
   const isDark = theme === "dark";
   const isTinted = theme === "tinted";
   const bg = isDark
-    ? `rgba(18, 20, 26, ${Math.min(0.92, config.opacity + 0.16).toFixed(2)})`
+    ? `rgba(18, 20, 26, ${Math.min(0.92, config.opacity + 0.28).toFixed(2)})`
     : isTinted
-    ? `color-mix(in srgb, ${config.accent} 18%, rgba(14, 20, 36, ${Math.min(0.9, config.opacity + 0.12).toFixed(2)}))`
+    ? `color-mix(in srgb, ${config.accent} 18%, rgba(14, 20, 36, ${Math.min(0.9, config.opacity + 0.24).toFixed(2)}))`
     : `rgba(255, 255, 255, ${config.opacity.toFixed(2)})`;
 
   return `:root[data-lg-theme="${theme}"] {
@@ -70,6 +70,7 @@ export function formatTokensCss(config: LiquidOpticalConfig, theme: LiquidTheme)
   --lg-specular: ${config.specular.toFixed(2)};
   --lg-radius-window: ${config.windowRadius}px;
   --lg-accent: ${config.accent};
-  --lg-glass-bg: ${bg};
+  --lg-glass-bg:
+    ${bg};
 }`;
 }

@@ -115,7 +115,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <div className="m3-card-media stage-bg-sierra">
               <GlassSurface radius={20} specular style={{ padding: "16px 20px", width: 280 }}>
                 <div style={{ fontSize: 12, fontWeight: 600, marginBottom: 8 }}>Live Optical Token Export</div>
-                <code style={{ fontSize: 11.5, opacity: 0.85 }}>--lg-blur: 28px; --lg-sat: 190%;</code>
+                <code style={{ fontSize: 11.5, opacity: 0.85 }}>--lg-blur: 28px; --lg-sat: 205%;</code>
               </GlassSurface>
             </div>
             <div className="m3-card-body">

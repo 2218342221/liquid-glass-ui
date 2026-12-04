@@ -67,11 +67,18 @@ body,
     linear-gradient(155deg, #d7e9ff 0%, #eaf0ff 48%, #f8e9f2 100%);
 }
 
-:root[data-lg-theme="dark"] .m3-shell,
-:root[data-lg-theme="tinted"] .m3-shell {
+:root[data-lg-theme="dark"] .m3-shell {
   background:
     radial-gradient(42% 52% at 6% 18%, rgba(var(--lg-accent-rgb), 0.16) 0%, transparent 65%),
     radial-gradient(36% 44% at 10% 82%, rgba(164, 92, 255, 0.12) 0%, transparent 62%),
+    var(--site-bg);
+}
+
+:root[data-lg-theme="tinted"] .m3-shell {
+  background:
+    radial-gradient(50% 56% at 10% 16%, rgba(var(--lg-accent-rgb), 0.3) 0%, transparent 64%),
+    radial-gradient(46% 52% at 88% 22%, rgba(92, 168, 255, 0.2) 0%, transparent 60%),
+    radial-gradient(48% 54% at 46% 88%, rgba(var(--lg-accent-rgb), 0.22) 0%, transparent 62%),
     var(--site-bg);
 }
 
