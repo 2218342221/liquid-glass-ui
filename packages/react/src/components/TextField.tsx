@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useId } from "react";
 
 export interface TextFieldProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "onChange"> {
   label?: React.ReactNode;
@@ -11,17 +11,27 @@ export interface TextFieldProps extends Omit<React.InputHTMLAttributes<HTMLInput
 }
 
 export const TextField = React.forwardRef<HTMLInputElement, TextFieldProps>(function TextField(
-  { label, hint, error, leadingIcon, trailingIcon, value, onValueChange, className, ...rest },
+  { id, label, hint, error, leadingIcon, trailingIcon, value, onValueChange, className, ...rest },
   ref
 ) {
+  const autoId = useId();
+  const inputId = id ?? autoId;
+  const descId = error || hint ? `${inputId}-desc` : undefined;
+
   return (
-    <label className={className ? `lg-field ${className}` : "lg-field"}>
-      {label !== undefined && <span className="lg-field-label">{label}</span>}
+    <div className={className ? `lg-field ${className}` : "lg-field"}>
+      {label !== undefined && (
+        <label htmlFor={inputId} className="lg-field-label">
+          {label}
+        </label>
+      )}
       <div className="lg-input-wrap" data-error={error ? "true" : "false"}>
         {leadingIcon}
         <input
           ref={ref}
+          id={inputId}
           aria-invalid={error ? "true" : undefined}
+          aria-describedby={descId}
           value={value}
           onChange={(e) => onValueChange?.(e.target.value)}
           {...rest}
@@ -29,10 +39,16 @@ export const TextField = React.forwardRef<HTMLInputElement, TextFieldProps>(func
         {trailingIcon}
       </div>
       {error ? (
-        <span className="lg-field-error">{error}</span>
+        <span id={descId} className="lg-field-error" role="alert">
+          {error}
+        </span>
       ) : (
-        hint !== undefined && <span className="lg-field-hint">{hint}</span>
+        hint !== undefined && (
+          <span id={descId} className="lg-field-hint">
+            {hint}
+          </span>
+        )
       )}
-    </label>
+    </div>
   );
 });

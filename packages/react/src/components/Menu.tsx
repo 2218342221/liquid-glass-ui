@@ -6,6 +6,7 @@ export interface MenuItem {
   label?: string;
   shortcut?: string;
   checked?: boolean;
+  disabled?: boolean;
   separator?: boolean;
   onSelect?: () => void;
 }
@@ -18,15 +19,30 @@ export interface MenuProps {
 
 export function Menu({ trigger, items, align = "start" }: MenuProps) {
   const [open, setOpen] = useState(false);
+  const [activeIdx, setActiveIdx] = useState(0);
   const rootRef = useRef<HTMLDivElement | null>(null);
+  const actionable = items.filter((i) => !i.separator && !i.disabled);
 
   useEffect(() => {
     if (!open) return;
+    setActiveIdx(0);
     const onDown = (e: MouseEvent) => {
       if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        setOpen(false);
+      } else if (e.key === "ArrowDown" && actionable.length) {
+        e.preventDefault();
+        setActiveIdx((i) => (i + 1) % actionable.length);
+      } else if (e.key === "ArrowUp" && actionable.length) {
+        e.preventDefault();
+        setActiveIdx((i) => (i - 1 + actionable.length) % actionable.length);
+      } else if (e.key === "Enter" && actionable[activeIdx]) {
+        e.preventDefault();
+        actionable[activeIdx].onSelect?.();
+        setOpen(false);
+      }
     };
     document.addEventListener("mousedown", onDown);
     document.addEventListener("keydown", onKey);
@@ -34,7 +50,9 @@ export function Menu({ trigger, items, align = "start" }: MenuProps) {
       document.removeEventListener("mousedown", onDown);
       document.removeEventListener("keydown", onKey);
     };
-  }, [open]);
+  }, [open, actionable, activeIdx]);
+
+  const activeId = actionable[activeIdx]?.id;
 
   return (
     <div ref={rootRef} className="lg-menu-root">
@@ -50,10 +68,17 @@ export function Menu({ trigger, items, align = "start" }: MenuProps) {
               <button
                 key={item.id}
                 type="button"
+                disabled={item.disabled}
                 role={item.checked !== undefined ? "menuitemcheckbox" : "menuitem"}
                 aria-checked={item.checked}
                 className="lg-menu-item"
+                data-active={item.id === activeId ? "true" : "false"}
+                onMouseEnter={() => {
+                  const idx = actionable.findIndex((a) => a.id === item.id);
+                  if (idx >= 0) setActiveIdx(idx);
+                }}
                 onClick={() => {
+                  if (item.disabled) return;
                   item.onSelect?.();
                   setOpen(false);
                 }}

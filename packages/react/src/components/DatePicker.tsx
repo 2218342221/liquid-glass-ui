@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Popover } from "./Popover";
 import { Button } from "./Button";
 
@@ -21,6 +21,11 @@ export function DatePicker({ value, onChange, label }: DatePickerProps) {
   const [open, setOpen] = useState(false);
   const [viewYear, setViewYear] = useState(value.getFullYear());
   const [viewMonth, setViewMonth] = useState(value.getMonth());
+
+  useEffect(() => {
+    setViewYear(value.getFullYear());
+    setViewMonth(value.getMonth());
+  }, [value]);
 
   const today = useMemo(() => new Date(), []);
 
@@ -93,6 +98,19 @@ export function DatePicker({ value, onChange, label }: DatePickerProps) {
                 </button>
               );
             })}
+          </div>
+          <div style={{ display: "flex", justifyContent: "flex-end", marginTop: 10 }}>
+            <Button
+              size="sm"
+              variant="tinted"
+              onClick={() => {
+                const now = new Date();
+                onChange(now);
+                setOpen(false);
+              }}
+            >
+              Today
+            </Button>
           </div>
         </div>
       </Popover>

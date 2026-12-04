@@ -67,14 +67,23 @@ export interface ComponentDoc {
 
 function InteractiveButtons() {
   const { toast } = useToast();
+  const [busy, setBusy] = useState(false);
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
       <Button variant="primary" onClick={() => toast("Primary Liquid Button")}>Primary</Button>
       <Button variant="glass" onClick={() => toast("Regular Glass Button")}>Glass</Button>
       <Button variant="tinted" onClick={() => toast("Tinted Semantic Button")}>Tinted</Button>
       <Button variant="ghost" onClick={() => toast("Ghost Action")}>Ghost</Button>
-      <Button variant="primary" size="sm">Small</Button>
-      <Button variant="glass" size="lg">Large</Button>
+      <Button
+        variant="primary"
+        loading={busy}
+        onClick={() => {
+          setBusy(true);
+          window.setTimeout(() => setBusy(false), 1200);
+        }}
+      >
+        {busy ? "Saving…" : "Test Loading"}
+      </Button>
     </div>
   );
 }
@@ -118,7 +127,8 @@ function InteractiveCheckbox() {
   const [c1, setC1] = useState(true);
   const [c2, setC2] = useState(false);
   return (
-    <GlassSurface radius={18} style={{ padding: 18, display: "flex", flexDirection: "column", gap: 10, width: 260 }}>
+    <GlassSurface radius={18} style={{ padding: 18, display: "flex", flexDirection: "column", gap: 10, width: 270 }}>
+      <Checkbox checked={c1 && c2} indeterminate={c1 !== c2} onCheckedChange={(v) => { setC1(v); setC2(v); }} label="Select all (Indeterminate)" />
       <Checkbox checked={c1} onCheckedChange={setC1} label="Enable Fresnel Rim" />
       <Checkbox checked={c2} onCheckedChange={setC2} label="Reduced Transparency" />
     </GlassSurface>
@@ -154,7 +164,14 @@ function InteractiveTextField() {
   const [txt, setTxt] = useState("Tahoe Dawn");
   return (
     <GlassSurface radius={20} style={{ padding: 20, width: 320 }}>
-      <TextField label="Workspace Name" value={txt} onValueChange={setTxt} hint="Synced across iCloud Glass" placeholder="Enter name…" />
+      <TextField
+        label="Workspace Name"
+        value={txt}
+        onValueChange={setTxt}
+        error={txt.trim().length < 2 ? "Name must be at least 2 characters" : undefined}
+        hint="Synced across iCloud Glass"
+        placeholder="Enter name…"
+      />
     </GlassSurface>
   );
 }

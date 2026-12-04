@@ -5,6 +5,7 @@ export interface SelectOption<T extends string = string> {
   value: T;
   label: string;
   hint?: string;
+  disabled?: boolean;
 }
 
 export interface SelectProps<T extends string = string> {
@@ -13,6 +14,7 @@ export interface SelectProps<T extends string = string> {
   onChange: (value: T) => void;
   options: ReadonlyArray<SelectOption<T>>;
   placeholder?: string;
+  disabled?: boolean;
   className?: string;
 }
 
@@ -22,14 +24,19 @@ export function Select<T extends string = string>({
   onChange,
   options,
   placeholder = "Select option…",
+  disabled = false,
   className,
 }: SelectProps<T>) {
   const [open, setOpen] = useState(false);
+  const [highlightIdx, setHighlightIdx] = useState(0);
   const rootRef = useRef<HTMLDivElement | null>(null);
   const current = options.find((o) => o.value === value);
 
   useEffect(() => {
     if (!open) return;
+    const idx = Math.max(0, options.findIndex((o) => o.value === value));
+    setHighlightIdx(idx);
+
     const onDown = (e: MouseEvent) => {
       if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
     };
@@ -42,7 +49,27 @@ export function Select<T extends string = string>({
       document.removeEventListener("mousedown", onDown);
       document.removeEventListener("keydown", onKey);
     };
-  }, [open]);
+  }, [open, options, value]);
+
+  const onTriggerKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (disabled || !options.length) return;
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      if (!open) setOpen(true);
+      else setHighlightIdx((i) => (i + 1) % options.length);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      if (!open) setOpen(true);
+      else setHighlightIdx((i) => (i - 1 + options.length) % options.length);
+    } else if (e.key === "Enter" && open) {
+      e.preventDefault();
+      const target = options[highlightIdx];
+      if (target && !target.disabled) {
+        onChange(target.value);
+        setOpen(false);
+      }
+    }
+  };
 
   return (
     <div ref={rootRef} className={className ? `lg-select-root ${className}` : "lg-select-root"}>
@@ -50,10 +77,12 @@ export function Select<T extends string = string>({
       <button
         type="button"
         role="combobox"
+        disabled={disabled}
         aria-expanded={open}
         aria-haspopup="listbox"
         className="lg-select-trigger"
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => !disabled && setOpen((o) => !o)}
+        onKeyDown={onTriggerKeyDown}
       >
         <span>{current?.label ?? placeholder}</span>
         <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
@@ -62,15 +91,18 @@ export function Select<T extends string = string>({
       </button>
       {open && (
         <GlassSurface radius={14} role="listbox" className="lg-select-menu">
-          {options.map((opt) => (
+          {options.map((opt, idx) => (
             <button
               key={opt.value}
               type="button"
               role="option"
+              disabled={opt.disabled}
               aria-selected={opt.value === value}
               className="lg-menu-item"
-              data-active={opt.value === value ? "true" : "false"}
+              data-active={idx === highlightIdx || opt.value === value ? "true" : "false"}
+              onMouseEnter={() => setHighlightIdx(idx)}
               onClick={() => {
+                if (opt.disabled) return;
                 onChange(opt.value);
                 setOpen(false);
               }}

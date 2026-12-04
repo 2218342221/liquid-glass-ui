@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { GlassSurface } from "../primitives/GlassSurface";
 
@@ -13,9 +13,12 @@ export interface SheetProps {
 }
 
 export function Sheet({ open, onOpenChange, side = "right", title, description, footer, children }: SheetProps) {
+  const panelRef = useRef<HTMLDivElement | null>(null);
+
   useEffect(() => {
     if (!open) return;
     const prev = document.activeElement as HTMLElement | null;
+    panelRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onOpenChange(false);
     };
@@ -36,7 +39,16 @@ export function Sheet({ open, onOpenChange, side = "right", title, description, 
         if (e.target === e.currentTarget) onOpenChange(false);
       }}
     >
-      <GlassSurface role="dialog" aria-modal="true" radius={24} className="lg-sheet-panel" data-side={side}>
+      <GlassSurface
+        ref={panelRef}
+        tabIndex={-1}
+        role="dialog"
+        aria-modal="true"
+        radius={24}
+        className="lg-sheet-panel"
+        data-side={side}
+        style={{ outline: "none" }}
+      >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
           {title && <h2 style={{ fontSize: 18, fontWeight: 650, letterSpacing: "-0.02em" }}>{title}</h2>}
           <button

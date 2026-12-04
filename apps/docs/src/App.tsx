@@ -159,7 +159,7 @@ function DocsShell() {
           activeId={section}
           onSelect={(id) => navigate(id, id === "components" ? activeCompId : undefined)}
           topSlot={
-            <Tooltip content="Spotlight Search (⌘K)">
+            <Tooltip content="Spotlight Search (⌘K)" placement="right">
               <button
                 type="button"
                 className="m3-rail-search"
@@ -175,7 +175,7 @@ function DocsShell() {
           }
           footerSlot={
             <>
-              <Tooltip content="Optical Settings Sheet">
+              <Tooltip content="Optical Settings Sheet" placement="right">
                 <Button variant="glass" iconOnly aria-label="Optical settings" onClick={() => setSettingsOpen(true)}>
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.9">
                     <path d="M4 8h16M4 16h16" />
@@ -184,7 +184,7 @@ function DocsShell() {
                   </svg>
                 </Button>
               </Tooltip>
-              <Tooltip content={`Theme: ${theme}`}>
+              <Tooltip content={`Theme: ${theme}`} placement="right">
                 <Button variant="glass" iconOnly aria-label="Switch theme" onClick={cycleTheme}>
                   {theme === "light" ? (
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.9"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>

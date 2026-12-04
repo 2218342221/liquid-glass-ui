@@ -6,6 +6,7 @@ export interface ContextMenuItem {
   id: string;
   label?: string;
   shortcut?: string;
+  disabled?: boolean;
   separator?: boolean;
   onSelect?: () => void;
 }
@@ -35,8 +36,9 @@ export function ContextMenu({ items, children }: ContextMenuProps) {
   const handleContextMenu = (e: React.MouseEvent<HTMLDivElement>) => {
     if ((e.target as HTMLElement).closest("input, textarea")) return;
     e.preventDefault();
-    const x = Math.min(e.clientX, window.innerWidth - 224);
-    const y = Math.max(12, Math.min(e.clientY, window.innerHeight - 260));
+    const estHeight = items.reduce((acc, item) => acc + (item.separator ? 11 : 34), 16);
+    const x = Math.max(12, Math.min(e.clientX, window.innerWidth - 224));
+    const y = Math.max(12, Math.min(e.clientY, window.innerHeight - estHeight - 12));
     setPos({ x, y });
   };
 
@@ -61,8 +63,10 @@ export function ContextMenu({ items, children }: ContextMenuProps) {
                   key={item.id}
                   type="button"
                   role="menuitem"
+                  disabled={item.disabled}
                   className="lg-menu-item"
                   onClick={() => {
+                    if (item.disabled) return;
                     item.onSelect?.();
                     setPos(null);
                   }}

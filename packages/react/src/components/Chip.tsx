@@ -27,6 +27,13 @@ export function Chip({ selected = false, leadingIcon, onRemove, className, type 
             e.stopPropagation();
             onRemove();
           }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              e.stopPropagation();
+              onRemove();
+            }
+          }}
         >
           ✕
         </span>

@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "pnpm --filter @liquid-glass/docs dev",
     "build": "pnpm --filter @liquid-glass/tokens build && pnpm --filter @liquid-glass/react build && pnpm --filter @liquid-glass/docs build",
+    "test": "pnpm --filter @liquid-glass/react test",
     "typecheck": "pnpm -r typecheck",
     "clean": "pnpm -r clean"
   },

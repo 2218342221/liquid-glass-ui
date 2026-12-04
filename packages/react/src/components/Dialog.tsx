@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { GlassSurface } from "../primitives/GlassSurface";
 
@@ -12,9 +12,12 @@ export interface DialogProps {
 }
 
 export function Dialog({ open, onOpenChange, title, description, footer, children }: DialogProps) {
+  const panelRef = useRef<HTMLDivElement | null>(null);
+
   useEffect(() => {
     if (!open) return;
     const prevActive = document.activeElement as HTMLElement | null;
+    panelRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onOpenChange(false);
     };
@@ -36,11 +39,14 @@ export function Dialog({ open, onOpenChange, title, description, footer, childre
       }}
     >
       <GlassSurface
+        ref={panelRef}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         radius={24}
         className="lg-dialog-panel"
         specular
+        style={{ outline: "none" }}
       >
         {title && <h2 style={{ fontSize: 17, fontWeight: 700, letterSpacing: "-0.02em", marginBottom: 6 }}>{title}</h2>}
         {description && <p style={{ fontSize: 13, color: "var(--lg-text-secondary)", marginBottom: 14, lineHeight: 1.5 }}>{description}</p>}
