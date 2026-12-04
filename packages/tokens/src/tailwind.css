@@ -1,0 +1,27 @@
+/* ==========================================================================
+   @liquid-glass/tokens — Tailwind CSS v4 @theme Preset
+   Usage in your app.css:
+     @import "tailwindcss";
+     @import "@liquid-glass/tokens/styles.css";
+     @import "@liquid-glass/tokens/tailwind.css";
+   ========================================================================== */
+
+@theme {
+  --color-glass-accent: var(--lg-accent);
+  --color-glass-text: var(--lg-text-primary);
+  --color-glass-muted: var(--lg-text-secondary);
+  --color-glass-subtle: var(--lg-text-tertiary);
+  --color-glass-divider: var(--lg-divider);
+
+  --radius-glass-window: var(--lg-radius-window);
+  --radius-glass-card: var(--lg-radius-card);
+  --radius-glass-control: var(--lg-radius-control);
+  --radius-glass-pill: var(--lg-radius-pill);
+
+  --ease-glass-snappy: var(--lg-spring-snappy);
+  --ease-glass-smooth: var(--lg-spring-smooth);
+  --ease-glass-gentle: var(--lg-spring-gentle);
+
+  --font-glass-sans: var(--lg-font-sans);
+  --font-glass-mono: var(--lg-font-mono);
+}

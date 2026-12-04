@@ -1,7 +1,15 @@
 {
   "name": "@liquid-glass/react",
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "description": "Zero-dependency Apple macOS 27 Liquid Glass React 18/19 UI library (50 accessible components & optical primitives)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/2218342221/liquid-glass-ui.git",
+    "directory": "packages/react"
+  },
   "type": "module",
+  "files": ["dist"],
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -19,10 +27,10 @@
     "react-dom": ">=18.0.0"
   },
   "devDependencies": {
-    "@testing-library/react": "^16.3.3",
+    "@testing-library/react": "^16.3.2",
     "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",
-    "jsdom": "^31.0.1",
+    "jsdom": "^29.0.2",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "vitest": "^5.1.2"

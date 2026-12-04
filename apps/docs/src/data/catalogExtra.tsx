@@ -402,13 +402,14 @@ export const EXTRA_COMPONENTS: ReadonlyArray<ComponentDoc> = [
       <div style={{ width: 440 }}>
         <Table
           rows={[
-            { pkg: "@liquid-glass/tokens", deps: "0", status: "Available" },
-            { pkg: "@liquid-glass/react", deps: "0", status: "Available" },
+            { pkg: "@liquid-glass/tokens", modules: 4, status: "Available" },
+            { pkg: "@liquid-glass/react", modules: 50, status: "Available" },
+            { pkg: "@liquid-glass/docs", modules: 12, status: "Live" },
           ]}
           columns={[
-            { key: "p", header: "Package", render: (r) => <code>{r.pkg}</code> },
-            { key: "d", header: "UI Deps", render: (r) => r.deps },
-            { key: "s", header: "Status", render: (r) => <Badge tone="success">{r.status}</Badge> },
+            { key: "p", header: "Package", sortValue: (r) => r.pkg, render: (r) => <code>{r.pkg}</code> },
+            { key: "m", header: "Modules", sortValue: (r) => r.modules, render: (r) => r.modules },
+            { key: "s", header: "Status", sortValue: (r) => r.status, render: (r) => <Badge tone="success">{r.status}</Badge> },
           ]}
         />
       </div>

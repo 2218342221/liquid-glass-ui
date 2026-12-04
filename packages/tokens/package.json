@@ -1,8 +1,16 @@
 {
   "name": "@liquid-glass/tokens",
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "description": "macOS 27 Liquid Glass CSS design tokens, optical Fresnel rims, dynamic wallpapers, and Tailwind v4 preset",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/2218342221/liquid-glass-ui.git",
+    "directory": "packages/tokens"
+  },
   "type": "module",
   "sideEffects": ["**/*.css"],
+  "files": ["dist", "src/*.css"],
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -13,7 +21,8 @@
     },
     "./tokens.css": "./src/tokens.css",
     "./components.css": "./src/components.css",
-    "./styles.css": "./src/styles.css"
+    "./styles.css": "./src/styles.css",
+    "./tailwind.css": "./src/tailwind.css"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",

@@ -1,7 +1,8 @@
 {
   "name": "liquid-glass-ui",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "macOS 27 Liquid Glass Design System & React UI Library",
   "scripts": {
     "dev": "pnpm --filter @liquid-glass/docs dev",

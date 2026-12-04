@@ -11,7 +11,7 @@ export { ConcentricBox, useConcentricRadius, type ConcentricBoxProps } from "./p
 export { GlassSurface, type GlassSurfaceProps } from "./primitives/GlassSurface";
 export { ScrollEdgeArea, type ScrollEdgeAreaProps } from "./primitives/ScrollEdgeArea";
 
-// Complete 46-Component Zero-Dependency M3 + macOS 27 React Suite
+// Complete 49-Component Zero-Dependency M3 + macOS 27 React Suite (50+ Building Blocks)
 export { Accordion, type AccordionItem, type AccordionProps } from "./components/Accordion";
 export { Alert, type AlertProps, type AlertTone } from "./components/Alert";
 export { Avatar, AvatarGroup, type AvatarProps } from "./components/Avatar";
@@ -24,6 +24,7 @@ export { Checkbox, type CheckboxProps } from "./components/Checkbox";
 export { Chip, type ChipProps } from "./components/Chip";
 export { CircularProgress, type CircularProgressProps } from "./components/CircularProgress";
 export { CodeBlock, type CodeBlockProps } from "./components/CodeBlock";
+export { Combobox, type ComboboxOption, type ComboboxProps } from "./components/Combobox";
 export { CommandPalette, type CommandItem, type CommandPaletteProps } from "./components/CommandPalette";
 export { ContextMenu, type ContextMenuItem, type ContextMenuProps } from "./components/ContextMenu";
 export { DatePicker, type DatePickerProps } from "./components/DatePicker";
@@ -49,6 +50,7 @@ export { Select, type SelectOption, type SelectProps } from "./components/Select
 export { Sheet, type SheetProps } from "./components/Sheet";
 export { Skeleton, type SkeletonProps } from "./components/Skeleton";
 export { Slider, type SliderProps } from "./components/Slider";
+export { SplitPane, type SplitPaneProps } from "./components/SplitPane";
 export { Stepper, type StepperProps } from "./components/Stepper";
 export { Switch, type SwitchProps } from "./components/Switch";
 export { Table, type TableColumn, type TableProps } from "./components/Table";
@@ -57,6 +59,7 @@ export { TextArea, type TextAreaProps } from "./components/TextArea";
 export { TextField, type TextFieldProps } from "./components/TextField";
 export { ToastProvider, useToast } from "./components/Toast";
 export { Tooltip, type TooltipProps } from "./components/Tooltip";
+export { TreeView, type TreeNode, type TreeViewProps } from "./components/TreeView";
 export { Window, type WindowProps } from "./components/Window";
 
 // Re-export Design Tokens for single-package import

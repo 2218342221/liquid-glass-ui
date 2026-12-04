@@ -5,6 +5,7 @@ import {
   Button,
   ButtonGroup,
   CircularProgress,
+  Combobox,
   DatePicker,
   FAB,
   GlassSurface,
@@ -14,9 +15,11 @@ import {
   Menu,
   MenuBar,
   Pagination,
+  SplitPane,
   Stepper,
   Switch,
   TextArea,
+  TreeView,
   useToast,
   Window,
 } from "@liquid-glass/react";
@@ -114,6 +117,68 @@ function InteractiveTextArea() {
     <GlassSurface radius={20} style={{ padding: 18, width: 340 }}>
       <TextArea label="Release Notes" value={txt} onValueChange={setTxt} hint="Markdown supported" />
     </GlassSurface>
+  );
+}
+
+function InteractiveCombobox() {
+  const [val, setVal] = useState("tahoe");
+  return (
+    <GlassSurface radius={20} style={{ padding: 20, width: 320 }}>
+      <Combobox
+        label="Search Wallpaper"
+        value={val}
+        onChange={setVal}
+        options={[
+          { value: "tahoe", label: "Tahoe Dawn", hint: "Alpine" },
+          { value: "sierra", label: "Sierra Dusk", hint: "Warm" },
+          { value: "pacific", label: "Pacific Emerald", hint: "Ocean" },
+          { value: "aurora", label: "Midnight Aurora", hint: "Dark" },
+        ]}
+      />
+    </GlassSurface>
+  );
+}
+
+function InteractiveTree() {
+  const [sel, setSel] = useState("tokens");
+  return (
+    <div style={{ width: 300 }}>
+      <TreeView
+        selectedId={sel}
+        onSelect={setSel}
+        defaultExpandedIds={["pkg", "react"]}
+        nodes={[
+          {
+            id: "pkg",
+            label: "packages",
+            badge: "2",
+            children: [
+              { id: "tokens", label: "tokens.css", badge: "CSS" },
+              {
+                id: "react",
+                label: "react",
+                children: [
+                  { id: "btn", label: "Button.tsx" },
+                  { id: "win", label: "Window.tsx" },
+                ],
+              },
+            ],
+          },
+        ]}
+      />
+    </div>
+  );
+}
+
+function InteractiveSplitPane() {
+  return (
+    <div style={{ width: 420 }}>
+      <SplitPane
+        defaultRatio={42}
+        leading={<div style={{ fontSize: 12.5 }}><strong>Sidebar</strong><p style={{ opacity: 0.72, marginTop: 6 }}>Drag center handle →</p></div>}
+        trailing={<div style={{ fontSize: 12.5 }}><strong>Canvas</strong><p style={{ opacity: 0.72, marginTop: 6 }}>Keyboard ← / → also resizes.</p></div>}
+      />
+    </div>
   );
 }
 
@@ -347,13 +412,61 @@ export const M3_MAC_COMPONENTS: ReadonlyArray<ComponentDoc> = [
     ),
     renderPlayground: () => (
       <div style={{ display: "flex", gap: 14, flexWrap: "wrap", justifyContent: "center" }}>
-        <Window title="Active Window" trailing={<Badge tone="success">Focus</Badge>} style={{ width: 260 }}>
-          <span style={{ fontSize: 12.5, color: "var(--lg-text-secondary)" }}>Colorful traffic lights</span>
+        <Window draggable resizable title="Drag & Resize Me" trailing={<Badge tone="success">Live</Badge>} style={{ width: 270 }}>
+          <span style={{ fontSize: 12.5, color: "var(--lg-text-secondary)" }}>Drag titlebar, double-click to zoom, or drag bottom-right corner.</span>
         </Window>
-        <Window title="Inactive Window" inactive style={{ width: 260 }}>
+        <Window title="Inactive Window" inactive style={{ width: 250 }}>
           <span style={{ fontSize: 12.5, color: "var(--lg-text-secondary)" }}>Desaturated traffic lights</span>
         </Window>
       </div>
     ),
+  },
+  {
+    id: "combobox",
+    name: "Combobox",
+    category: "Selection",
+    summary: "Filterable searchable Liquid Glass dropdown input with keyboard Arrow/Enter/Escape navigation.",
+    stageBg: "stage-bg-tahoe",
+    bullets: ["Type-to-filter instant matching on both label and hint", "Full ArrowDown / ArrowUp / Enter / Escape keyboard support", "Clean recessed glass input well + floating Fresnel listbox"],
+    anatomy: [{ num: 1, label: "Searchable combobox input with floating listbox", visual: <InteractiveCombobox /> }],
+    code: `import { Combobox } from "@liquid-glass/react";\n\n<Combobox label="Wallpaper" value={val} onChange={setVal} options={options} />`,
+    specs: [{ token: "input height", value: "38px", role: "Aligned with TextField & Select" }],
+    doText: "Use Combobox when users need to search through 8 or more structured options.",
+    dontText: "Don't use Combobox for 2–3 static options (use SegmentedControl or Select).",
+    a11y: [{ keyOrAttr: "role=\"combobox\" aria-autocomplete=\"list\"", behavior: "Full keyboard filtering and option selection" }],
+    renderHero: () => <InteractiveCombobox />,
+    renderPlayground: () => <InteractiveCombobox />,
+  },
+  {
+    id: "split-pane",
+    name: "Split Pane",
+    category: "Containment",
+    summary: "macOS draggable two-pane glass splitter with smooth pointer resizing and keyboard ArrowLeft/ArrowRight adjustment.",
+    stageBg: "stage-bg-pacific",
+    bullets: ["Pointer drag handle with accent hover expansion", "Accessible role=\"separator\" supporting ArrowLeft & ArrowRight keys", "Configurable defaultRatio, minRatio, and maxRatio bounds"],
+    anatomy: [{ num: 1, label: "Two-pane glass frame with draggable central pill splitter", visual: <InteractiveSplitPane /> }],
+    code: `import { SplitPane } from "@liquid-glass/react";\n\n<SplitPane defaultRatio={38} leading={<Sidebar />} trailing={<Canvas />} />`,
+    specs: [{ token: "handle width", value: "9px", role: "Comfortable pointer resize hit target" }],
+    doText: "Set reasonable minRatio and maxRatio limits so neither pane collapses unreadable.",
+    dontText: "Don't nest more than two SplitPanes inside small mobile screens.",
+    a11y: [{ keyOrAttr: "role=\"separator\" aria-valuenow", behavior: "Keyboard resizable with Left/Right arrow keys" }],
+    renderHero: () => <InteractiveSplitPane />,
+    renderPlayground: () => <InteractiveSplitPane />,
+  },
+  {
+    id: "tree-view",
+    name: "Tree View",
+    category: "Navigation",
+    summary: "macOS Finder-style collapsible hierarchical folder & file tree with smooth chevron rotation and frosted active pill.",
+    stageBg: "stage-bg-aurora",
+    bullets: ["Supports arbitrarily nested folders, files, and count badges", "Accessible role=\"tree\", role=\"treeitem\", and aria-expanded", "Frosted glass elevated active row highlight"],
+    anatomy: [{ num: 1, label: "Collapsible Finder folder & file tree", visual: <InteractiveTree /> }],
+    code: `import { TreeView } from "@liquid-glass/react";\n\n<TreeView nodes={nodes} selectedId={id} onSelect={setId} defaultExpandedIds={["pkg"]} />`,
+    specs: [{ token: "indent step", value: "18px / depth", role: "Clear visual hierarchy per nesting level" }],
+    doText: "Expand top-level folders by default via defaultExpandedIds when the tree is short.",
+    dontText: "Don't omit folder vs file visual distinction in deep trees.",
+    a11y: [{ keyOrAttr: "role=\"tree\" / aria-expanded", behavior: "Communicates hierarchical expand/collapse states" }],
+    renderHero: () => <InteractiveTree />,
+    renderPlayground: () => <InteractiveTree />,
   },
 ];

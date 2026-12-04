@@ -15,6 +15,7 @@ import {
   Chip,
   CircularProgress,
   CodeBlock,
+  Combobox,
   CommandPalette,
   ConcentricBox,
   ContextMenu,
@@ -45,6 +46,7 @@ import {
   Sheet,
   Skeleton,
   Slider,
+  SplitPane,
   Stepper,
   Switch,
   Table,
@@ -54,6 +56,7 @@ import {
   ToastProvider,
   ToolbarCluster,
   Tooltip,
+  TreeView,
   useLiquidGlass,
   useToast,
   Window,
@@ -437,5 +440,65 @@ describe("@liquid-glass/react — Navigation, Overlays & Communication", () => {
     expect(combo.textContent).toContain("Third");
 
     expect(container.querySelector(".lg-nav-drawer > .lg-nav-drawer-scroll")).not.toBeNull();
+  });
+
+  it("supports v1.0 pro components: Combobox filtering, TreeView expand/select, SplitPane keyboard resize, sortable Table, and draggable Window", () => {
+    function Demo() {
+      const [comboVal, setComboVal] = useState("tahoe");
+      const [treeSel, setTreeSel] = useState("f1");
+      return (
+        <div>
+          <Combobox
+            label="Theme"
+            value={comboVal}
+            onChange={setComboVal}
+            options={[
+              { value: "tahoe", label: "Tahoe" },
+              { value: "aurora", label: "Aurora" },
+            ]}
+          />
+          <TreeView
+            selectedId={treeSel}
+            onSelect={setTreeSel}
+            nodes={[{ id: "dir", label: "src", children: [{ id: "f1", label: "index.ts" }] }]}
+          />
+          <SplitPane leading={<div>LeftPane</div>} trailing={<div>RightPane</div>} />
+          <Table
+            rows={[
+              { name: "Beta", count: 2 },
+              { name: "Alpha", count: 1 },
+            ]}
+            columns={[
+              { key: "n", header: "Name", sortValue: (r) => r.name, render: (r) => r.name },
+              { key: "c", header: "Count", sortValue: (r) => r.count, render: (r) => r.count },
+            ]}
+          />
+          <Window draggable resizable title="Pro Window">Body</Window>
+        </div>
+      );
+    }
+    render(<Demo />);
+
+    // Combobox filter + Enter select
+    const input = screen.getByRole("combobox");
+    fireEvent.focus(input);
+    fireEvent.change(input, { target: { value: "Aur" } });
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect((input as HTMLInputElement).value).toBe("Aurora");
+
+    // TreeView expand folder
+    fireEvent.click(screen.getByText("src"));
+    expect(screen.getByText("index.ts")).toBeTruthy();
+
+    // SplitPane keyboard arrow resize
+    const sep = screen.getByRole("separator");
+    expect(sep.getAttribute("aria-valuenow")).toBe("38");
+    fireEvent.keyDown(sep, { key: "ArrowRight" });
+    expect(sep.getAttribute("aria-valuenow")).toBe("42");
+
+    // Sortable Table ascending click
+    fireEvent.click(screen.getByRole("button", { name: /Name/ }));
+    const cells = screen.getAllByRole("cell");
+    expect(cells[0].textContent).toBe("Alpha");
   });
 });

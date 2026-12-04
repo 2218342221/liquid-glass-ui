@@ -2324,6 +2324,146 @@
   outline-offset: 2px;
 }
 
+/* ---------- Combobox, TreeView, SplitPane & Sortable Table (v1.0 Pro Suite) ---------- */
+.lg-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+.lg-sort-btn:hover { color: var(--lg-text-primary); }
+
+.lg-tree {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px;
+  border-radius: var(--lg-radius, 20px);
+  background: var(--lg-glass-bg);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  box-shadow: var(--lg-shadow-sm), var(--lg-inner-rim);
+}
+
+.lg-tree::after,
+.lg-split::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  z-index: 20;
+  background: var(--lg-fresnel-rim);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.lg-tree-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--lg-text-secondary);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.lg-tree-row:hover {
+  background: var(--lg-control-fill);
+  color: var(--lg-text-primary);
+}
+
+.lg-tree-row[aria-selected="true"] {
+  background: var(--lg-thumb-bg);
+  color: var(--lg-text-primary);
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(10, 18, 36, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+}
+
+.lg-split {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 200px;
+  border-radius: var(--lg-radius, 22px);
+  overflow: hidden;
+  background: var(--lg-glass-bg);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  box-shadow: var(--lg-shadow-sm), var(--lg-inner-rim);
+}
+
+.lg-split-pane {
+  min-width: 0;
+  overflow: auto;
+  padding: 16px;
+}
+
+.lg-split-handle {
+  width: 9px;
+  flex-shrink: 0;
+  cursor: col-resize;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.lg-split-handle::before {
+  content: "";
+  width: 3px;
+  height: 36px;
+  border-radius: 99px;
+  background: var(--lg-divider);
+  transition: background 0.16s ease, height 0.16s var(--lg-spring-snappy);
+}
+
+.lg-split-handle:hover::before,
+.lg-split-handle[data-dragging="true"]::before {
+  background: var(--lg-accent);
+  height: 54px;
+}
+
+.lg-window-resize {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 18px;
+  height: 18px;
+  cursor: nwse-resize;
+  z-index: 35;
+}
+
+.lg-sheet-grabber {
+  width: 36px;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--lg-divider);
+  margin: 0 auto 12px;
+  cursor: grab;
+}
+
 @keyframes lgFadeIn {
   from { opacity: 0; }
   to { opacity: 1; }

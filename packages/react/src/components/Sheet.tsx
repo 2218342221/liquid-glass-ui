@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { GlassSurface } from "../primitives/GlassSurface";
 
@@ -6,17 +6,31 @@ export interface SheetProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   side?: "right" | "bottom";
+  swipeToDismiss?: boolean;
   title?: React.ReactNode;
   description?: React.ReactNode;
   footer?: React.ReactNode;
   children?: React.ReactNode;
 }
 
-export function Sheet({ open, onOpenChange, side = "right", title, description, footer, children }: SheetProps) {
+export function Sheet({
+  open,
+  onOpenChange,
+  side = "right",
+  swipeToDismiss = true,
+  title,
+  description,
+  footer,
+  children,
+}: SheetProps) {
   const panelRef = useRef<HTMLDivElement | null>(null);
+  const [dragDelta, setDragDelta] = useState(0);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      setDragDelta(0);
+      return;
+    }
     const prev = document.activeElement as HTMLElement | null;
     panelRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
@@ -29,7 +43,37 @@ export function Sheet({ open, onOpenChange, side = "right", title, description, 
     };
   }, [open, onOpenChange]);
 
+  const onSwipeStart = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!swipeToDismiss) return;
+    const start = side === "right" ? e.clientX : e.clientY;
+    let latest = 0;
+    const onMove = (ev: PointerEvent) => {
+      const cur = side === "right" ? ev.clientX : ev.clientY;
+      latest = Math.max(0, cur - start);
+      setDragDelta(latest);
+    };
+    const onUp = () => {
+      document.removeEventListener("pointermove", onMove);
+      document.removeEventListener("pointerup", onUp);
+      if (latest > 88) {
+        onOpenChange(false);
+      }
+      setDragDelta(0);
+    };
+    document.addEventListener("pointermove", onMove);
+    document.addEventListener("pointerup", onUp);
+  };
+
   if (!open || typeof document === "undefined") return null;
+
+  const dragStyle: React.CSSProperties =
+    dragDelta > 0
+      ? {
+          outline: "none",
+          transform: side === "right" ? `translateX(${dragDelta}px)` : `translateY(${dragDelta}px)`,
+          transition: "none",
+        }
+      : { outline: "none" };
 
   return createPortal(
     <div
@@ -47,9 +91,15 @@ export function Sheet({ open, onOpenChange, side = "right", title, description, 
         radius={24}
         className="lg-sheet-panel"
         data-side={side}
-        style={{ outline: "none" }}
+        style={dragStyle}
       >
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+        {side === "bottom" && swipeToDismiss && (
+          <div className="lg-sheet-grabber" aria-hidden="true" onPointerDown={onSwipeStart} />
+        )}
+        <div
+          style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8, cursor: swipeToDismiss ? "grab" : undefined }}
+          onPointerDown={onSwipeStart}
+        >
           {title && <h2 style={{ fontSize: 18, fontWeight: 650, letterSpacing: "-0.02em" }}>{title}</h2>}
           <button
             type="button"

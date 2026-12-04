@@ -3,7 +3,10 @@ import react from "@vitejs/plugin-react";
 
 const fromRoot = (rel: string) => new URL(rel, import.meta.url).pathname;
 
+const isGhPages = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env?.GITHUB_PAGES === "true";
+
 export default defineConfig({
+  base: isGhPages ? "/liquid-glass-ui/" : "/",
   plugins: [react()],
   resolve: {
     alias: {
