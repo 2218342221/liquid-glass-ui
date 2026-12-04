@@ -167,7 +167,7 @@ export function ComponentDetailPage({
 
               <section id="sec-playground" style={{ marginBottom: 42 }}>
                 <h2 className="m3-section-title">Interactive Playground</h2>
-                <div className="m3-playground">
+                <div className="m3-playground-frame">
                   <div className={`m3-playground-stage ${stageBg}`}>
                     {doc.renderPlayground()}
                     <div className="m3-playground-dock" role="group" aria-label="Stage wallpaper">
@@ -192,12 +192,14 @@ export function ComponentDetailPage({
                       ))}
                     </div>
                   </div>
+                  <div style={{ ["--lg-radius" as string]: "18px" }}>
+                    <CodeBlock
+                      title={`${doc.name}.tsx`}
+                      code={doc.code}
+                      onCopy={() => toast(`Copied ${doc.name} TSX snippet`)}
+                    />
+                  </div>
                 </div>
-                <CodeBlock
-                  title={`${doc.name}.tsx`}
-                  code={doc.code}
-                  onCopy={() => toast(`Copied ${doc.name} TSX snippet`)}
-                />
               </section>
 
               <section id="sec-resources">

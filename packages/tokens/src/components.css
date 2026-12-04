@@ -1377,16 +1377,22 @@
   color: var(--lg-text-primary);
 }
 
-/* ---------- CodeBlock (Xcode 27 Liquid Glass Code Card) ---------- */
+/* ---------- CodeBlock (Adaptive Xcode 27 Light Crystal Glass & Dark Obsidian Glass) ---------- */
 .lg-codeblock {
   position: relative;
-  border-radius: 22px;
+  border-radius: var(--lg-radius, 20px);
   overflow: hidden;
-  background: rgba(14, 17, 25, 0.78);
+  background: var(--lg-glass-elevated);
   backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
   -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  color: #1c1f28;
+  box-shadow: var(--lg-shadow-sm), var(--lg-inner-rim);
+}
+
+:root[data-lg-theme="dark"] .lg-codeblock,
+:root[data-lg-theme="tinted"] .lg-codeblock {
+  background: rgba(14, 17, 26, 0.72);
   color: #e6edf7;
-  box-shadow: var(--lg-shadow-sm), inset 0 1px 0.5px rgba(255, 255, 255, 0.2);
 }
 
 .lg-codeblock::after {
@@ -1407,11 +1413,17 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 11px 16px;
-  background: rgba(255, 255, 255, 0.035);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.075);
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.24);
+  border-bottom: 1px solid var(--lg-divider);
   font-family: var(--lg-font-mono);
   font-size: 12px;
+  color: var(--lg-text-secondary);
+}
+
+:root[data-lg-theme="dark"] .lg-codeblock-head,
+:root[data-lg-theme="tinted"] .lg-codeblock-head {
+  background: rgba(255, 255, 255, 0.035);
   color: rgba(230, 237, 247, 0.72);
 }
 
@@ -1423,7 +1435,7 @@
 
 .lg-codeblock pre {
   margin: 0;
-  padding: 18px 20px;
+  padding: 16px 18px;
   overflow-x: auto;
   font-family: var(--lg-font-mono);
   font-size: 12.5px;
@@ -1431,21 +1443,36 @@
   user-select: text;
 }
 
-.lg-tok-kw { color: #fc5fa3; font-weight: 500; }
-.lg-tok-str { color: #fc6a5d; }
-.lg-tok-type { color: #6bdfff; }
-.lg-tok-var { color: #d0a8ff; }
-.lg-tok-num { color: #d9c97c; }
-.lg-tok-comment { color: #6c7986; font-style: italic; }
+/* Xcode Light Syntax Palette (Default) */
+.lg-tok-kw { color: #ad3da4; font-weight: 550; }
+.lg-tok-str { color: #d12f1b; }
+.lg-tok-type { color: #0b4f79; font-weight: 550; }
+.lg-tok-var { color: #6c36a9; }
+.lg-tok-num { color: #1c00cf; }
+.lg-tok-comment { color: #5d6c79; font-style: italic; }
+
+/* Xcode Dark Syntax Palette */
+:root[data-lg-theme="dark"] .lg-tok-kw,
+:root[data-lg-theme="tinted"] .lg-tok-kw { color: #fc5fa3; }
+:root[data-lg-theme="dark"] .lg-tok-str,
+:root[data-lg-theme="tinted"] .lg-tok-str { color: #fc6a5d; }
+:root[data-lg-theme="dark"] .lg-tok-type,
+:root[data-lg-theme="tinted"] .lg-tok-type { color: #6bdfff; }
+:root[data-lg-theme="dark"] .lg-tok-var,
+:root[data-lg-theme="tinted"] .lg-tok-var { color: #d0a8ff; }
+:root[data-lg-theme="dark"] .lg-tok-num,
+:root[data-lg-theme="tinted"] .lg-tok-num { color: #d9c97c; }
+:root[data-lg-theme="dark"] .lg-tok-comment,
+:root[data-lg-theme="tinted"] .lg-tok-comment { color: #6c7986; }
 
 .lg-codeblock-copy {
   height: 28px;
   padding: 0 12px;
   border-radius: var(--lg-radius-pill);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
-  color: #f0f5ff;
+  border: 1px solid var(--lg-border-subtle);
+  background: var(--lg-glass-pill);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  color: var(--lg-text-primary);
   font-family: var(--lg-font-sans);
   font-size: 11.5px;
   font-weight: 550;
@@ -1454,7 +1481,7 @@
 }
 
 .lg-codeblock-copy:hover {
-  background: rgba(255, 255, 255, 0.16);
+  background: var(--lg-control-hover);
 }
 
 .lg-codeblock-copy:active {
