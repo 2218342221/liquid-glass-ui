@@ -76,11 +76,15 @@ body,
    App Shell: 80px Navigation Rail + Optional 244px Drawer + Fluid Editorial Main
    ========================================================================== */
 .m3-shell {
+  position: relative;
   display: flex;
   width: 100vw;
   height: 100vh;
   overflow: hidden;
-  background: var(--site-bg);
+  background:
+    radial-gradient(42% 52% at 6% 18%, rgba(var(--lg-accent-rgb), 0.16) 0%, transparent 65%),
+    radial-gradient(36% 44% at 10% 82%, rgba(164, 92, 255, 0.12) 0%, transparent 62%),
+    var(--site-bg);
 }
 
 /* Far-Left 80px Navigation Rail (Exact M3 Pattern) */

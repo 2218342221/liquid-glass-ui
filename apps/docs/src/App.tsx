@@ -160,17 +160,18 @@ function DocsShell() {
           onSelect={(id) => navigate(id, id === "components" ? activeCompId : undefined)}
           topSlot={
             <Tooltip content="Spotlight Search (⌘K)" placement="right">
-              <button
-                type="button"
-                className="m3-rail-search"
+              <Button
+                variant="glass"
+                iconOnly
                 aria-label="Search"
+                style={{ width: 42, height: 42, marginBottom: 4 }}
                 onClick={() => setCmdOpen(true)}
               >
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                   <circle cx="11" cy="11" r="7" />
                   <path d="M20 20l-3.5-3.5" />
                 </svg>
-              </button>
+              </Button>
             </Tooltip>
           }
           footerSlot={

@@ -80,7 +80,7 @@ function InteractiveSheet() {
 function InteractiveNavRail() {
   const [id, setId] = useState("home");
   return (
-    <div style={{ height: 220, borderRadius: 20, overflow: "hidden", border: "1px solid var(--lg-border-subtle)" }}>
+    <div style={{ height: 248, display: "flex", alignItems: "center" }}>
       <NavigationRail
         activeId={id}
         onSelect={setId}
@@ -97,7 +97,7 @@ function InteractiveNavRail() {
 function InteractiveNavDrawer() {
   const [id, setId] = useState("buttons");
   return (
-    <div style={{ height: 220, borderRadius: 20, overflow: "hidden", border: "1px solid var(--lg-border-subtle)" }}>
+    <div style={{ height: 230, display: "flex", alignItems: "center" }}>
       <NavigationDrawer
         activeId={id}
         onSelect={setId}
