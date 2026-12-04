@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import { COMPONENT_CATALOG } from "../data/catalog";
 import {
   ACCENT_PRESETS,
   Accordion,
@@ -47,7 +48,7 @@ export function App() {
       <section className="m3-hero-split">
         <div className="m3-hero-text">
           <h1>Get started</h1>
-          <p>Install @liquid-glass/react and @liquid-glass/tokens to build macOS 27 Liquid Glass web applications with 46 zero-dependency React components.</p>
+          <p>Install @liquid-glass/react and @liquid-glass/tokens to build macOS 27 Liquid Glass web applications with {COMPONENT_CATALOG.length} zero-dependency React components.</p>
           <div style={{ display: "flex", gap: 10 }}>
             <Button
               variant="primary"
@@ -142,7 +143,8 @@ export function FoundationsPage() {
 export function StylesPage() {
   const tokenRows = [
     { token: "--lg-blur", val: "28px", purpose: "Backdrop optical blur radius" },
-    { token: "--lg-sat", val: "190%", purpose: "High-saturation color transmission through glass" },
+    { token: "--lg-sat", val: "205%", purpose: "High-saturation color transmission through glass" },
+    { token: "--lg-opacity", val: "0.34", purpose: "Crystal Light Mode substrate opacity (0.62 in Dark Obsidian)" },
     { token: "--lg-fresnel-rim", val: "135deg gradient", purpose: "Directional 1px masked specular light entry/exit rim" },
     { token: "--lg-spring-snappy", val: "cubic-bezier(0.22, 1.28, 0.36, 1)", purpose: "Spring curve for popovers, switches, and segmented pills" },
     { token: "--lg-radius-window", val: "26px", purpose: "Root window concentric corner radius" },
@@ -284,7 +286,7 @@ export function MaterialStudioPage() {
               </div>
               <CodeBlock title={`tokens.${theme}.css`} language="css" code={cssOut} onCopy={() => toast("Copied CSS design tokens")} />
               <Alert tone="info" title="Live Sync Active">
-                Every slider adjusts root CSS variables immediately — navigate across all 46 components to see your custom glass recipe live.
+                Every slider adjusts root CSS variables immediately — navigate across all {COMPONENT_CATALOG.length} components to see your custom glass recipe live.
               </Alert>
             </div>
             <div style={{ display: "flex", gap: 10 }}>

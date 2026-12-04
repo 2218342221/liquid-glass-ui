@@ -211,6 +211,8 @@
   position: relative;
   display: inline-flex;
   align-items: center;
+  width: fit-content;
+  align-self: flex-start;
   padding: 3px;
   border-radius: var(--lg-radius-pill);
   background: var(--lg-glass-pill);
@@ -440,22 +442,24 @@
 }
 
 .lg-badge[data-tone="accent"] {
-  background: rgba(var(--lg-accent-rgb), 0.16);
-  color: var(--lg-accent);
+  background: color-mix(in srgb, var(--lg-accent) 18%, rgba(255, 255, 255, 0.56));
+  color: #0055c4;
 }
 
 :root[data-lg-theme="dark"] .lg-badge[data-tone="accent"],
 :root[data-lg-theme="tinted"] .lg-badge[data-tone="accent"] {
+  background: rgba(var(--lg-accent-rgb), 0.22);
   color: #8cc4ff;
 }
 
 .lg-badge[data-tone="success"] {
-  background: rgba(52, 199, 89, 0.18);
-  color: #1f9d45;
+  background: color-mix(in srgb, #34c759 20%, rgba(255, 255, 255, 0.58));
+  color: #157a34;
 }
 
 :root[data-lg-theme="dark"] .lg-badge[data-tone="success"],
 :root[data-lg-theme="tinted"] .lg-badge[data-tone="success"] {
+  background: rgba(52, 199, 89, 0.2);
   color: #63e688;
 }
 
@@ -580,6 +584,25 @@
   padding: 8px;
   max-height: 300px;
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(140, 148, 166, 0.34) transparent;
+}
+
+.lg-cmd-list::-webkit-scrollbar,
+.lg-codeblock pre::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.lg-cmd-list::-webkit-scrollbar-track,
+.lg-codeblock pre::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.lg-cmd-list::-webkit-scrollbar-thumb,
+.lg-codeblock pre::-webkit-scrollbar-thumb {
+  background: rgba(140, 148, 166, 0.34);
+  border-radius: 99px;
 }
 
 /* ---------- Toast / HUD ---------- */

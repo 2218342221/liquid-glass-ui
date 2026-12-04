@@ -9,7 +9,7 @@ export interface CodeBlockProps {
 }
 
 const TOKEN_RE =
-  /(\/\/[^\n]*|#[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`|\b(?:import|from|export|default|function|return|const|let|var|type|interface|true|false|null|undefined)\b|--[a-zA-Z0-9-]+|\b[A-Z][a-zA-Z0-9_]*\b|\b\d+(?:\.\d+)?(?:px|%|ms|rem|em)?\b)/g;
+  /(\/\/[^\n]*|(?:^|\n)# [^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`|#[0-9a-fA-F]{3,8}\b|\b(?:import|from|export|default|function|return|const|let|var|type|interface|true|false|null|undefined)\b|--[a-zA-Z0-9-]+|\b[A-Z][a-zA-Z0-9_]*\b|\b\d+(?:\.\d+)?(?:px|%|ms|rem|em)?\b)/g;
 
 function highlightCode(code: string): React.ReactNode[] {
   const parts: React.ReactNode[] = [];
@@ -23,9 +23,9 @@ function highlightCode(code: string): React.ReactNode[] {
     }
     const token = match[0];
     let cls = "lg-tok-num";
-    if (token.startsWith("//") || token.startsWith("#")) cls = "lg-tok-comment";
+    if (token.startsWith("//") || token.startsWith("# ") || token.startsWith("\n# ")) cls = "lg-tok-comment";
     else if (token.startsWith('"') || token.startsWith("'") || token.startsWith("`")) cls = "lg-tok-str";
-    else if (token.startsWith("--")) cls = "lg-tok-var";
+    else if (token.startsWith("--") || token.startsWith("#")) cls = "lg-tok-var";
     else if (/^[A-Z]/.test(token)) cls = "lg-tok-type";
     else if (/^(import|from|export|default|function|return|const|let|var|type|interface|true|false|null|undefined)$/.test(token)) {
       cls = "lg-tok-kw";

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { COMPONENT_CATALOG } from "../data/catalog";
 import {
   Badge,
   Button,
@@ -36,7 +37,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               Get started
             </Button>
             <Button variant="glass" size="lg" onClick={() => onNavigate("components", "buttons")}>
-              Explore 46 components
+              Explore {COMPONENT_CATALOG.length} components
             </Button>
           </div>
         </div>
@@ -82,7 +83,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11.5, color: "#fff" }}>
                   <span>Optical Saturation</span>
-                  <strong>190%</strong>
+                  <strong>205%</strong>
                 </div>
                 <Progress value={heroVol} />
               </div>
@@ -104,7 +105,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </GlassSurface>
             </div>
             <div className="m3-card-body">
-              <div className="m3-card-meta">Components · 46 Ready · M3 + macOS 27 Complete</div>
+              <div className="m3-card-meta">Components · {COMPONENT_CATALOG.length} Ready · M3 + macOS 27 Complete</div>
               <h3>Complete M3 &amp; macOS 27 React 19 suite</h3>
               <p>Every Material 3 Web component plus macOS 27 desktop chrome — Buttons, FAB, IconButton, DatePicker, List, Menu, Window, MenuBar, Dock, Table, Sheet, Select, Accordion, and more.</p>
             </div>

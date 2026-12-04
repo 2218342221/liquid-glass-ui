@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useState } from "react";
+import React, { createContext, useCallback, useContext, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { GlassSurface } from "../primitives/GlassSurface";
 
@@ -15,13 +15,20 @@ const ToastContext = createContext<ToastContextValue | null>(null);
 
 export function ToastProvider({ children }: { children: React.ReactNode }) {
   const [entries, setEntries] = useState<ToastEntry[]>([]);
+  const timersRef = useRef<Map<number, number>>(new Map());
 
   const toast = useCallback((message: string) => {
     const id = Date.now() + Math.random();
-    setEntries((prev) => [...prev.slice(-2), { id, message }]);
-    window.setTimeout(() => {
+    setEntries((prev) => {
+      // Deduplicate identical messages so rapid repeated actions never stack duplicate HUD pills
+      const filtered = prev.filter((item) => item.message !== message);
+      return [...filtered.slice(-1), { id, message }];
+    });
+    const timer = window.setTimeout(() => {
+      timersRef.current.delete(id);
       setEntries((prev) => prev.filter((item) => item.id !== id));
-    }, 2400);
+    }, 2200);
+    timersRef.current.set(id, timer);
   }, []);
 
   return (

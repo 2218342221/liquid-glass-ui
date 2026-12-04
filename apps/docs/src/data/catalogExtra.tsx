@@ -184,9 +184,9 @@ export const EXTRA_COMPONENTS: ReadonlyArray<ComponentDoc> = [
     dontText: "Never add thick colored left or top accent stripes onto glass alert cards.",
     a11y: [{ keyOrAttr: "role=\"note\"", behavior: "Provides semantic inline status context without disrupting focus" }],
     renderHero: () => (
-      <div style={{ width: 360, display: "flex", flexDirection: "column", gap: 10 }}>
+      <div style={{ width: "100%", maxWidth: 320, display: "flex", flexDirection: "column", gap: 10 }}>
         <Alert tone="info" title="Optical Engine Ready">Single shared SVG lens filter mounted at provider root.</Alert>
-        <Alert tone="success" title="Zero Build Errors">All 34 React components passed strict typecheck.</Alert>
+        <Alert tone="success" title="Zero Build Errors">All 47 Liquid Glass components passed strict typecheck.</Alert>
       </div>
     ),
     renderPlayground: () => (

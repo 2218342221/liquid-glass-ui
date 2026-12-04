@@ -22,7 +22,7 @@ export function CommandPalette({
   open,
   onOpenChange,
   items,
-  placeholder = "Spotlight 搜索命令、组件或主题…",
+  placeholder = "Spotlight search — commands, components, or themes…",
   enableShortcut = true,
 }: CommandPaletteProps) {
   const [query, setQuery] = useState("");
