@@ -1400,21 +1400,27 @@
   color: var(--lg-text-primary);
 }
 
-/* ---------- CodeBlock (Adaptive Xcode 27 Light Crystal Glass & Dark Obsidian Glass) ---------- */
+/* ---------- CodeBlock (macOS 27 / Xcode 27 Translucent Liquid Glass Code Canvas) ---------- */
 .lg-codeblock {
   position: relative;
-  border-radius: var(--lg-radius, 20px);
+  border-radius: var(--lg-radius, 22px);
   overflow: hidden;
-  background: var(--lg-glass-elevated);
-  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
-  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
-  color: #1c1f28;
+  background:
+    radial-gradient(64% 90% at 8% 0%, rgba(96, 178, 255, 0.22) 0%, transparent 62%),
+    radial-gradient(56% 84% at 92% 100%, rgba(188, 134, 255, 0.2) 0%, transparent 60%),
+    rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(var(--lg-blur)) saturate(calc(var(--lg-sat) + 15%));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(calc(var(--lg-sat) + 15%));
+  color: #161922;
   box-shadow: var(--lg-shadow-sm), var(--lg-inner-rim);
 }
 
 :root[data-lg-theme="dark"] .lg-codeblock,
 :root[data-lg-theme="tinted"] .lg-codeblock {
-  background: rgba(14, 17, 26, 0.72);
+  background:
+    radial-gradient(64% 90% at 8% 0%, rgba(var(--lg-accent-rgb), 0.16) 0%, transparent 62%),
+    radial-gradient(56% 84% at 92% 100%, rgba(160, 96, 255, 0.14) 0%, transparent 60%),
+    rgba(14, 17, 26, 0.72);
   color: #e6edf7;
 }
 
@@ -1425,6 +1431,7 @@
   border-radius: inherit;
   padding: 1px;
   pointer-events: none;
+  z-index: 20;
   background: var(--lg-fresnel-rim);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
@@ -1432,45 +1439,68 @@
   mask-composite: exclude;
 }
 
+/* Detached Floating Pill Header (Zero Rigid Straight Divider Line!) */
 .lg-codeblock-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 16px;
-  background: rgba(255, 255, 255, 0.24);
-  border-bottom: 1px solid var(--lg-divider);
-  font-family: var(--lg-font-mono);
-  font-size: 12px;
-  color: var(--lg-text-secondary);
+  padding: 12px 14px 4px;
+  background: transparent;
+  border-bottom: none;
 }
 
-:root[data-lg-theme="dark"] .lg-codeblock-head,
-:root[data-lg-theme="tinted"] .lg-codeblock-head {
-  background: rgba(255, 255, 255, 0.035);
-  color: rgba(230, 237, 247, 0.72);
-}
-
-.lg-codeblock-title {
+.lg-codeblock-pill {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: var(--lg-radius-pill);
+  background: var(--lg-glass-pill);
+  backdrop-filter: blur(18px) saturate(190%);
+  -webkit-backdrop-filter: blur(18px) saturate(190%);
+  box-shadow: var(--lg-shadow-sm), var(--lg-inner-rim);
+  font-family: var(--lg-font-mono);
+  font-size: 11.5px;
+  font-weight: 550;
+  color: var(--lg-text-secondary);
 }
 
 .lg-codeblock pre {
   margin: 0;
-  padding: 16px 18px;
+  padding: 12px 18px 18px;
   overflow-x: auto;
   font-family: var(--lg-font-mono);
   font-size: 12.5px;
-  line-height: 1.68;
+  line-height: 1.72;
   user-select: text;
+}
+
+.lg-code-line {
+  display: flex;
+  gap: 16px;
+}
+
+.lg-code-ln {
+  min-width: 20px;
+  text-align: right;
+  color: var(--lg-text-tertiary);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+  opacity: 0.65;
+}
+
+.lg-code-txt {
+  flex: 1;
+  white-space: pre;
 }
 
 /* Xcode Light Syntax Palette (Default) */
 .lg-tok-kw { color: #ad3da4; font-weight: 550; }
-.lg-tok-str { color: #d12f1b; }
-.lg-tok-type { color: #0b4f79; font-weight: 550; }
-.lg-tok-var { color: #6c36a9; }
+.lg-tok-str { color: #c41a16; }
+.lg-tok-type { color: #0b4f79; font-weight: 600; }
+.lg-tok-var { color: #6c36a9; font-weight: 550; }
 .lg-tok-num { color: #1c00cf; }
 .lg-tok-comment { color: #5d6c79; font-style: italic; }
 
@@ -1489,12 +1519,17 @@
 :root[data-lg-theme="tinted"] .lg-tok-comment { color: #6c7986; }
 
 .lg-codeblock-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   height: 28px;
   padding: 0 12px;
   border-radius: var(--lg-radius-pill);
-  border: 1px solid var(--lg-border-subtle);
+  border: none;
   background: var(--lg-glass-pill);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(18px) saturate(190%);
+  -webkit-backdrop-filter: blur(18px) saturate(190%);
+  box-shadow: var(--lg-shadow-sm), var(--lg-inner-rim);
   color: var(--lg-text-primary);
   font-family: var(--lg-font-sans);
   font-size: 11.5px;
@@ -1505,10 +1540,11 @@
 
 .lg-codeblock-copy:hover {
   background: var(--lg-control-hover);
+  transform: translateY(-1px);
 }
 
 .lg-codeblock-copy:active {
-  transform: scale(0.95);
+  transform: scale(0.94);
 }
 
 /* ---------- Select ---------- */
