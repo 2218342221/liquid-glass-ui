@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { EXTRA_COMPONENTS } from "./catalogExtra";
-import { M3_MAC_COMPONENTS } from "./catalogM3Mac";
+import { PRO_COMPONENTS } from "./catalogPro";
 import {
   Badge,
   Button,
@@ -893,5 +893,5 @@ export const BASE_COMPONENTS: ReadonlyArray<ComponentDoc> = [
 export const COMPONENT_CATALOG: ReadonlyArray<ComponentDoc> = [
   ...BASE_COMPONENTS,
   ...EXTRA_COMPONENTS,
-  ...M3_MAC_COMPONENTS,
+  ...PRO_COMPONENTS,
 ].sort((a, b) => a.name.localeCompare(b.name));

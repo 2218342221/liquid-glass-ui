@@ -6,18 +6,18 @@ type DetailTab = "overview" | "specs" | "guidelines" | "accessibility";
 
 export function ComponentsOverviewPage({ onSelectComponent }: { onSelectComponent: (id: string) => void }) {
   return (
-    <div className="m3-container">
-      <section className="m3-hero-split">
-        <div className="m3-hero-text">
+    <div className="docs-container">
+      <section className="docs-hero-split">
+        <div className="docs-hero-text">
           <div style={{ marginBottom: 14 }}>
-            <Badge tone="accent">{COMPONENT_CATALOG.length} Components · 100% Dogfooded</Badge>
+            <Badge tone="accent">{COMPONENT_CATALOG.length} Components</Badge>
           </div>
           <h1>Components</h1>
           <p>
             Interactive Liquid Glass building blocks for React 19 — complete with design specs, optical anatomy diagrams, live playgrounds, and accessibility guarantees.
           </p>
         </div>
-        <div className="m3-hero-stage stage-bg-tahoe">
+        <div className="docs-hero-stage stage-bg-tahoe">
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, maxWidth: 420, width: "100%" }}>
             {COMPONENT_CATALOG.slice(0, 4).map((c) => (
               <div
@@ -41,16 +41,16 @@ export function ComponentsOverviewPage({ onSelectComponent }: { onSelectComponen
         </div>
       </section>
 
-      <section className="m3-section">
-        <h2 className="m3-section-title">All {COMPONENT_CATALOG.length} components</h2>
-        <div className="m3-bento-3">
+      <section className="docs-section">
+        <h2 className="docs-section-title">All {COMPONENT_CATALOG.length} components</h2>
+        <div className="docs-bento-3">
           {COMPONENT_CATALOG.map((item) => (
-            <button key={item.id} type="button" className="m3-editorial-card" onClick={() => onSelectComponent(item.id)}>
-              <div className={`m3-card-media ${item.stageBg}`}>
+            <button key={item.id} type="button" className="docs-editorial-card" onClick={() => onSelectComponent(item.id)}>
+              <div className={`docs-card-media ${item.stageBg}`}>
                 <div style={{ pointerEvents: "none", transform: "scale(0.84)" }}>{item.renderHero()}</div>
               </div>
-              <div className="m3-card-body">
-                <div className="m3-card-meta">{item.category}</div>
+              <div className="docs-card-body">
+                <div className="docs-card-meta">{item.category}</div>
                 <h3>{item.name}</h3>
                 <p>{item.summary}</p>
               </div>
@@ -85,7 +85,7 @@ export function ComponentDetailPage({
   ];
 
   return (
-    <div className="m3-container">
+    <div className="docs-container">
       <div style={{ marginBottom: 12 }}>
         <Breadcrumb
           items={[
@@ -97,8 +97,8 @@ export function ComponentDetailPage({
       </div>
 
       {/* 50/50 Split Hero */}
-      <section className="m3-hero-split">
-        <div className="m3-hero-text">
+      <section className="docs-hero-split">
+        <div className="docs-hero-text">
           <h1>{doc.name}</h1>
           <p>{doc.summary}</p>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
@@ -107,7 +107,7 @@ export function ComponentDetailPage({
             <Badge>{doc.category}</Badge>
           </div>
         </div>
-        <div className={`m3-hero-stage ${stageBg}`}>
+        <div className={`docs-hero-stage ${stageBg}`}>
           {doc.renderHero()}
         </div>
       </section>
@@ -125,15 +125,15 @@ export function ComponentDetailPage({
       />
 
       {/* Editorial Body + Right-Side Sticky "On this page" TOC */}
-      <div className="m3-doc-grid">
+      <div className="docs-doc-grid">
         <div>
           {tab === "overview" && (
             <>
               <section id="sec-principles">
-                <ul className="m3-bullets">
+                <ul className="docs-bullets">
                   {doc.bullets.map((b, i) => (
                     <li key={i}>
-                      <span className="m3-bullet-icon" aria-hidden="true">
+                      <span className="docs-bullet-icon" aria-hidden="true">
                         <svg viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
                           <path d="M2.8 7.3l2.7 2.7 5.7-6" />
                         </svg>
@@ -145,20 +145,20 @@ export function ComponentDetailPage({
               </section>
 
               <section id="sec-anatomy">
-                <div className="m3-anatomy-card">
-                  <div className="m3-anatomy-callout-row">
+                <div className="docs-anatomy-card">
+                  <div className="docs-anatomy-callout-row">
                     {doc.anatomy.map((part) => (
-                      <div key={part.num} className="m3-anatomy-item">
+                      <div key={part.num} className="docs-anatomy-item">
                         {part.visual}
-                        <span className="m3-callout-num">{part.num}</span>
+                        <span className="docs-callout-num">{part.num}</span>
                       </div>
                     ))}
                   </div>
                 </div>
-                <div className="m3-legend">
+                <div className="docs-legend">
                   {doc.anatomy.map((part) => (
-                    <div key={part.num} className="m3-legend-row">
-                      <span className="m3-callout-num">{part.num}</span>
+                    <div key={part.num} className="docs-legend-row">
+                      <span className="docs-callout-num">{part.num}</span>
                       <span>{part.label}</span>
                     </div>
                   ))}
@@ -166,11 +166,11 @@ export function ComponentDetailPage({
               </section>
 
               <section id="sec-playground" style={{ marginBottom: 42 }}>
-                <h2 className="m3-section-title">Interactive Playground</h2>
-                <div className="m3-playground-frame">
-                  <div className={`m3-playground-stage ${stageBg}`}>
+                <h2 className="docs-section-title">Interactive Playground</h2>
+                <div className="docs-playground-frame">
+                  <div className={`docs-playground-stage ${stageBg}`}>
                     {doc.renderPlayground()}
-                    <div className="m3-playground-dock" role="group" aria-label="Stage wallpaper">
+                    <div className="docs-playground-dock" role="group" aria-label="Stage wallpaper">
                       {(
                         [
                           { bg: "stage-bg-tahoe", name: "Tahoe", swatch: "linear-gradient(135deg,#4ec5ff,#ff8b78)" },
@@ -184,7 +184,7 @@ export function ComponentDetailPage({
                           type="button"
                           title={opt.name}
                           aria-label={`${opt.name} backdrop`}
-                          className="m3-wp-orb"
+                          className="docs-wp-orb"
                           data-active={stageBg === opt.bg ? "true" : "false"}
                           style={{ background: opt.swatch }}
                           onClick={() => setStageBg(opt.bg)}
@@ -203,7 +203,7 @@ export function ComponentDetailPage({
               </section>
 
               <section id="sec-resources">
-                <h2 className="m3-section-title">Availability &amp; resources</h2>
+                <h2 className="docs-section-title">Availability &amp; resources</h2>
                 <Table
                   rows={availabilityRows}
                   columns={[
@@ -214,7 +214,7 @@ export function ComponentDetailPage({
                       header: "Status",
                       render: (r) => (
                         <Badge>
-                          <span className={`m3-status-dot ${r.tone}`} aria-hidden="true" />
+                          <span className={`docs-status-dot ${r.tone}`} aria-hidden="true" />
                           <span>{r.status}</span>
                         </Badge>
                       ),
@@ -227,7 +227,7 @@ export function ComponentDetailPage({
 
           {tab === "specs" && (
             <section>
-              <h2 className="m3-section-title">Optical tokens &amp; measurements</h2>
+              <h2 className="docs-section-title">Optical tokens &amp; measurements</h2>
               <Table
                 rows={[
                   ...doc.specs,
@@ -244,8 +244,8 @@ export function ComponentDetailPage({
 
           {tab === "guidelines" && (
             <section>
-              <h2 className="m3-section-title">Usage guidelines</h2>
-              <div className="m3-dodont-grid">
+              <h2 className="docs-section-title">Usage guidelines</h2>
+              <div className="docs-dodont-grid">
                 <Alert tone="success" title="Do">
                   {doc.doText}
                 </Alert>
@@ -258,7 +258,7 @@ export function ComponentDetailPage({
 
           {tab === "accessibility" && (
             <section>
-              <h2 className="m3-section-title">Keyboard &amp; assistive tech</h2>
+              <h2 className="docs-section-title">Keyboard &amp; assistive tech</h2>
               <Table
                 rows={doc.a11y}
                 columns={[
@@ -270,9 +270,9 @@ export function ComponentDetailPage({
           )}
         </div>
 
-        <aside className="m3-toc" aria-label="On this page">
-          <div className="m3-toc-label">On this page</div>
-          <div className="m3-toc-title">{doc.name}</div>
+        <aside className="docs-toc" aria-label="On this page">
+          <div className="docs-toc-label">On this page</div>
+          <div className="docs-toc-title">{doc.name}</div>
           {tab === "overview" ? (
             <>
               <a href="#sec-principles">Key principles</a>

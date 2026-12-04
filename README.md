@@ -1,16 +1,15 @@
 # Liquid Glass UI (`@liquid-glass/react`)
 
-An Apple **macOS 27 (Liquid Glass)** Design System & React 18/19 UI Library — engineered to Material 3 (`m3.material.io`) documentation standards with **50 zero-dependency accessible components & optical primitives**, pure CSS Variables, directional 135° Fresnel specular rims, automatic concentric corner radii, adaptive Light / Dark Obsidian / Tinted Glass themes, and a Tailwind CSS v4 preset.
+An Apple **macOS 27 (Liquid Glass)** inspired Design System & React 18/19 UI Library — built with **50 accessible components & optical primitives**, pure CSS Variables, directional 135° Fresnel specular rims, automatic concentric corner radii, adaptive Light / Dark Obsidian / Tinted Glass themes, and a Tailwind CSS v4 preset.
 
-- **Interactive Docs & Material Studio**: [https://2218342221.github.io/liquid-glass-ui/](https://2218342221.github.io/liquid-glass-ui/)
+- **Interactive Documentation & Material Studio**: [https://2218342221.github.io/liquid-glass-ui/](https://2218342221.github.io/liquid-glass-ui/)
 - **Repository**: [https://github.com/2218342221/liquid-glass-ui](https://github.com/2218342221/liquid-glass-ui)
 
 ## Highlights
 
-- **50 Zero-Dependency React Components & Primitives** — Complete M3 Web parity + macOS 27 desktop chrome (`Window`, `MenuBar`, `Dock`, `FloatingSidebar`, `FloatingToolbar`, `NavigationRail`, `NavigationDrawer`, `Combobox`, `TreeView`, `SplitPane`, `DatePicker`, sortable `Table`, swipeable `Sheet`, `CommandPalette (⌘K)`, Xcode 27 syntax-highlighted `CodeBlock`, and more).
-- **True Optical Liquid Glass** — High-saturation `backdrop-filter`, 135° masked Fresnel bevel rims, shared single procedural SVG convex lens filter (Chromium progressive enhancement), micro-grain texture, and automatic `prefers-reduced-transparency` / `prefers-reduced-motion` accessibility fallbacks.
-- **Automatic Concentric Geometry (`<ConcentricBox>`)** — React Context automatically propagates `R_inner = max(min, R_outer - padding)` to nested glass panels.
-- **100% Dogfooded Docs Site** — Every rail, drawer, breadcrumb, tab bar, playground frame, table, alert, sheet, spotlight palette, and code block in `apps/docs` is built directly with `@liquid-glass/react`.
+- **50 Accessible React Components & Optical Primitives** — Covering everyday web controls and desktop chrome (`Button`, `ButtonGroup`, `FAB`, `IconButton`, `SegmentedControl`, `Combobox`, `Select`, `DatePicker`, `Slider`, `Stepper`, `Switch`, `Checkbox`, `RadioGroup`, `TextField`, `TextArea`, `SearchPill`, `Table`, `TreeView`, `SplitPane`, `List`, `Accordion`, `Card`, `CodeBlock`, `Dialog`, `Sheet`, `Popover`, `Menu`, `ContextMenu`, `CommandPalette`, `NavigationRail`, `NavigationDrawer`, `FloatingSidebar`, `FloatingToolbar`, `Dock`, `Window`, `MenuBar`, `Toast`, `Tooltip`, and more).
+- **Optical Liquid Glass Engine** — High-saturation `backdrop-filter`, 135° masked Fresnel bevel rims, shared procedural SVG convex lens filter, subtle optical micro-grain, and automatic `prefers-reduced-transparency` / `prefers-reduced-motion` fallbacks.
+- **Automatic Concentric Geometry (`<ConcentricBox>`)** — React Context automatically computes nested corner radii (`R_inner = max(min, R_outer - padding)`) across layered glass containers.
 - **Tailwind CSS v4 Ready** — Import `@liquid-glass/tokens/tailwind.css` to expose all optical radii, spring curves, and semantic tokens in Tailwind v4 `@theme`.
 
 ## Monorepo Packages
@@ -18,8 +17,8 @@ An Apple **macOS 27 (Liquid Glass)** Design System & React 18/19 UI Library — 
 | Package | Path | Description |
 |---|---|---|
 | `@liquid-glass/tokens` | `packages/tokens` | CSS design tokens (Light / Dark / Tinted / Clear / Reduced Transparency), Fresnel rims, dynamic wallpapers, and Tailwind v4 preset |
-| `@liquid-glass/react` | `packages/react` | 50 zero-dependency accessible React components & optical primitives with full Vitest coverage |
-| `@liquid-glass/docs` | `apps/docs` | M3-inspired interactive Design System documentation & Material Studio Theme Builder |
+| `@liquid-glass/react` | `packages/react` | 50 zero-dependency accessible React components & optical primitives with Vitest coverage |
+| `@liquid-glass/docs` | `apps/docs` | Interactive documentation, component playgrounds, and Material Studio token builder |
 
 ## Quick Start
 

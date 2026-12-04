@@ -1329,7 +1329,7 @@
   box-shadow: 0 2px 10px rgba(10, 18, 36, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.32);
 }
 
-/* ---------- Table (macOS 27 Frosted Glass Inset Table — No Heavy Gray Header Slab) ---------- */
+/* ---------- Table (macOS 27 Frosted Glass Inset Table) ---------- */
 .lg-table-wrap {
   position: relative;
   width: 100%;
@@ -1683,7 +1683,7 @@
   margin-left: -10px;
 }
 
-/* ---------- Alert (macOS 27 Optical Tinted Liquid Glass Callout — Zero Flat Borders/Stripes) ---------- */
+/* ---------- Alert (Optical Tinted Liquid Glass Callout) ---------- */
 .lg-alert {
   position: relative;
   display: flex;
@@ -1864,7 +1864,7 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* ---------- IconButton, FAB, ButtonGroup (M3 Actions Completion) ---------- */
+/* ---------- IconButton, FAB, ButtonGroup ---------- */
 .lg-icon-btn {
   width: 36px;
   height: 36px;
@@ -1948,7 +1948,7 @@
   box-shadow: 0 2px 8px rgba(10, 18, 36, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
-/* ---------- List & ListItem (macOS Settings / M3 Grouped Lists) ---------- */
+/* ---------- List & ListItem (macOS Settings Grouped Lists) ---------- */
 .lg-list {
   position: relative;
   display: flex;

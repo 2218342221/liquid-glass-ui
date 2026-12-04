@@ -182,14 +182,14 @@ function InteractiveSplitPane() {
   );
 }
 
-export const M3_MAC_COMPONENTS: ReadonlyArray<ComponentDoc> = [
+export const PRO_COMPONENTS: ReadonlyArray<ComponentDoc> = [
   {
     id: "button-group",
     name: "Button Group",
     category: "Actions",
     summary: "Connected capsule Liquid Glass pill cluster for tightly related toolbar or formatting controls.",
     stageBg: "stage-bg-tahoe",
-    bullets: ["Matches Material 3 connected ButtonGroup & macOS capsule tool clusters", "Shared translucent pill frame with spring active state"],
+    bullets: ["Connected macOS 27 glass pill cluster for related actions", "Shared translucent capsule frame with spring active state"],
     anatomy: [{ num: 1, label: "Connected capsule cluster with active highlight", visual: <InteractiveButtonGroup /> }],
     code: `import { ButtonGroup, Button } from "@liquid-glass/react";\n\n<ButtonGroup>\n  <Button size="sm">Left</Button>\n  <Button size="sm" data-active="true">Center</Button>\n  <Button size="sm">Right</Button>\n</ButtonGroup>`,
     specs: [{ token: "--lg-radius-pill", value: "9999px", role: "Unified outer capsule" }],
@@ -295,7 +295,7 @@ export const M3_MAC_COMPONENTS: ReadonlyArray<ComponentDoc> = [
     id: "list",
     name: "List",
     category: "Containment",
-    summary: "macOS Settings & Material 3 grouped inset glass list rows with leading media, headline, supporting text, and trailing controls.",
+    summary: "macOS Settings style grouped inset glass list rows with leading media, headline, supporting text, and trailing controls.",
     stageBg: "stage-bg-pacific",
     bullets: ["Automatically inherits concentric corner radius inside ConcentricBox", "Supports interactive clickable rows or static preference rows with Switch/Badge", "Crisp 1px translucent hairline dividers between items"],
     anatomy: [{ num: 1, label: "Grouped 18px glass list with leading avatar & trailing Switch", visual: <Badge tone="accent">role=&quot;list&quot;</Badge> }],

@@ -152,8 +152,8 @@ function DocsShell() {
 
   return (
     <ContextMenu items={contextItems}>
-      <div className="m3-shell">
-        {/* Dogfooded @liquid-glass/react NavigationRail */}
+      <div className="docs-shell">
+        {/* Primary NavigationRail */}
         <NavigationRail
           items={railItems}
           activeId={section}
@@ -198,7 +198,7 @@ function DocsShell() {
           }
         />
 
-        {/* Dogfooded @liquid-glass/react NavigationDrawer */}
+        {/* Secondary NavigationDrawer */}
         {section === "components" && (
           <NavigationDrawer
             sections={drawerSections}
@@ -209,7 +209,7 @@ function DocsShell() {
         )}
 
         {/* Main Editorial Reading & Showcase Canvas */}
-        <main ref={mainRef} className="m3-main">
+        <main ref={mainRef} className="docs-main">
           {section === "home" && <HomePage onNavigate={navigate} />}
           {section === "get-started" && <GetStartedPage />}
           {section === "foundations" && <FoundationsPage />}
@@ -223,7 +223,7 @@ function DocsShell() {
             ))}
         </main>
 
-        {/* Dogfooded @liquid-glass/react Sheet for Live Optical Controls */}
+        {/* Optical Settings Sheet */}
         <Sheet
           open={settingsOpen}
           onOpenChange={setSettingsOpen}

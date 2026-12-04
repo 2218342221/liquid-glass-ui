@@ -44,9 +44,9 @@ export function App() {
 }`;
 
   return (
-    <div className="m3-container">
-      <section className="m3-hero-split">
-        <div className="m3-hero-text">
+    <div className="docs-container">
+      <section className="docs-hero-split">
+        <div className="docs-hero-text">
           <h1>Get started</h1>
           <p>Install @liquid-glass/react and @liquid-glass/tokens to build macOS 27 Liquid Glass web applications with {COMPONENT_CATALOG.length} zero-dependency React components.</p>
           <div style={{ display: "flex", gap: 10 }}>
@@ -61,27 +61,27 @@ export function App() {
             </Button>
           </div>
         </div>
-        <div className="m3-hero-stage stage-bg-pacific">
+        <div className="docs-hero-stage stage-bg-pacific">
           <div style={{ width: "100%", maxWidth: 440 }}>
             <CodeBlock title="Terminal" language="bash" code={`$ ${installCmd}\n\n# Start interactive docs & playground\n$ pnpm dev`} />
           </div>
         </div>
       </section>
 
-      <section className="m3-section">
-        <h2 className="m3-section-title">Quick start integration</h2>
+      <section className="docs-section">
+        <h2 className="docs-section-title">Quick start integration</h2>
         <CodeBlock title="App.tsx" code={usageCode} onCopy={() => toast("Copied App.tsx example")} />
       </section>
 
-      <section className="m3-section">
-        <h2 className="m3-section-title">Frequently asked questions</h2>
+      <section className="docs-section">
+        <h2 className="docs-section-title">Frequently asked questions</h2>
         <Accordion
-          defaultOpenIds={["dogfood"]}
+          defaultOpenIds={["architecture"]}
           items={[
             {
-              id: "dogfood",
-              title: "Is this documentation website itself built with @liquid-glass/react?",
-              content: "Yes — NavigationRail, NavigationDrawer, Breadcrumb, Tabs, Table, CodeBlock, Alert, Sheet, CommandPalette, ContextMenu, Tooltip, and all live playgrounds are 100% dogfooded from @liquid-glass/react.",
+              id: "architecture",
+              title: "What is this documentation site built with?",
+              content: "Every interface element across this site — NavigationRail, NavigationDrawer, Breadcrumb, Tabs, Table, CodeBlock, Alert, Sheet, CommandPalette, ContextMenu, and Tooltip — is rendered directly from @liquid-glass/react.",
             },
             {
               id: "ssr",
@@ -101,13 +101,13 @@ export function FoundationsPage() {
   const [pad, setPad] = useState(10);
 
   return (
-    <div className="m3-container">
-      <section className="m3-hero-split">
-        <div className="m3-hero-text">
+    <div className="docs-container">
+      <section className="docs-hero-split">
+        <div className="docs-hero-text">
           <h1>Foundations</h1>
           <p>Optical physics, concentric corner geometry, scroll-edge progressive blur, and accessibility guardrails that define Liquid Glass 27.</p>
         </div>
-        <div className="m3-hero-stage stage-bg-tahoe">
+        <div className="docs-hero-stage stage-bg-tahoe">
           <ConcentricBox radius={outerR} padding={pad} style={{ background: "rgba(255,255,255,0.22)", border: "1.5px solid rgba(255,255,255,0.58)", width: 310 }}>
             <ConcentricBox padding={pad} style={{ background: "rgba(255,255,255,0.24)", border: "1.5px dashed rgba(255,255,255,0.8)", color: "#fff", textAlign: "center", fontWeight: 650 }}>
               <div style={{ fontSize: 14 }}>Outer {outerR}px → Inner {Math.max(8, outerR - pad)}px</div>
@@ -117,17 +117,17 @@ export function FoundationsPage() {
         </div>
       </section>
 
-      <section className="m3-section">
-        <h2 className="m3-section-title">Interactive geometry &amp; accessibility</h2>
-        <div className="m3-bento-grid">
-          <div className="m3-editorial-card" style={{ cursor: "default", padding: 26, gap: 16 }}>
+      <section className="docs-section">
+        <h2 className="docs-section-title">Interactive geometry &amp; accessibility</h2>
+        <div className="docs-bento-grid">
+          <div className="docs-editorial-card" style={{ cursor: "default", padding: 26, gap: 16 }}>
             <h3 style={{ fontSize: 18 }}>ConcentricBox Formula</h3>
             <p style={{ fontSize: 13.5, color: "var(--site-text-2)" }}>Nested glass layers always satisfy R_inner = max(8, R_outer - padding).</p>
             <Slider label="Outer Radius" min={16} max={42} value={outerR} valueLabel={`${outerR}px`} onChange={setOuterR} />
             <Slider label="Inset Padding" min={6} max={20} value={pad} valueLabel={`${pad}px`} onChange={setPad} />
           </div>
 
-          <div className="m3-editorial-card" style={{ cursor: "default", padding: 26, gap: 16 }}>
+          <div className="docs-editorial-card" style={{ cursor: "default", padding: 26, gap: 16 }}>
             <h3 style={{ fontSize: 18 }}>Accessibility &amp; Optical Toggles</h3>
             <p style={{ fontSize: 13.5, color: "var(--site-text-2)" }}>Built-in support for Reduced Transparency and progressive SVG optical lensing.</p>
             <Switch label="Reduced Transparency fallback" checked={reducedTransparency} onCheckedChange={setReducedTransparency} />
@@ -151,13 +151,13 @@ export function StylesPage() {
   ];
 
   return (
-    <div className="m3-container">
-      <section className="m3-hero-split">
-        <div className="m3-hero-text">
+    <div className="docs-container">
+      <section className="docs-hero-split">
+        <div className="docs-hero-text">
           <h1>Styles &amp; Materials</h1>
           <p>Four optical glass tiers, directional 135° Fresnel specular rims, spring physics curves, and SF typography scale.</p>
         </div>
-        <div className="m3-hero-stage stage-bg-aurora">
+        <div className="docs-hero-stage stage-bg-aurora">
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, width: "100%", maxWidth: 420 }}>
             {(["regular", "clear", "tinted", "recessed"] as const).map((m) => (
               <GlassSurface key={m} material={m} radius={18} specular style={{ padding: 18 }}>
@@ -169,8 +169,8 @@ export function StylesPage() {
         </div>
       </section>
 
-      <section className="m3-section">
-        <h2 className="m3-section-title">Design Token Reference</h2>
+      <section className="docs-section">
+        <h2 className="docs-section-title">Design Token Reference</h2>
         <Table
           rows={tokenRows}
           columns={[
@@ -190,9 +190,9 @@ export function MaterialStudioPage() {
   const cssOut = useMemo(() => formatTokensCss(optical, theme), [optical, theme]);
 
   return (
-    <div className="m3-container">
-      <section className="m3-hero-split">
-        <div className="m3-hero-text">
+    <div className="docs-container">
+      <section className="docs-hero-split">
+        <div className="docs-hero-text">
           <h1>Material Studio</h1>
           <p>Tune optical blur, saturation, specular highlights, accent color, and concentric radii in real time. Export clean CSS variables directly to your app.</p>
           <SegmentedControl<LiquidTheme>
@@ -205,7 +205,7 @@ export function MaterialStudioPage() {
             ]}
           />
         </div>
-        <div className={`m3-hero-stage stage-bg-${wallpaper === "none" ? "tahoe" : wallpaper}`}>
+        <div className={`docs-hero-stage stage-bg-${wallpaper === "none" ? "tahoe" : wallpaper}`}>
           <GlassSurface radius={optical.windowRadius} specular style={{ padding: 24, width: "100%", maxWidth: 420 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
               <strong style={{ fontSize: 16 }}>Live Glass Specimen</strong>
@@ -222,9 +222,9 @@ export function MaterialStudioPage() {
         </div>
       </section>
 
-      <section className="m3-section">
-        <div className="m3-bento-grid">
-          <div className="m3-editorial-card" style={{ cursor: "default", padding: 26, gap: 15 }}>
+      <section className="docs-section">
+        <div className="docs-bento-grid">
+          <div className="docs-editorial-card" style={{ cursor: "default", padding: 26, gap: 15 }}>
             <h3 style={{ fontSize: 18 }}>Optical Parameters</h3>
             <Slider label="Backdrop Blur" min={4} max={52} value={optical.blur} valueLabel={`${optical.blur}px`} onChange={(v) => updateOptical({ blur: v })} />
             <Slider label="Saturation" min={100} max={260} value={optical.saturation} valueLabel={`${optical.saturation}%`} onChange={(v) => updateOptical({ saturation: v })} />
@@ -278,7 +278,7 @@ export function MaterialStudioPage() {
             </div>
           </div>
 
-          <div className="m3-editorial-card" style={{ cursor: "default", padding: 26, justifyContent: "space-between", gap: 16 }}>
+          <div className="docs-editorial-card" style={{ cursor: "default", padding: 26, justifyContent: "space-between", gap: 16 }}>
             <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
               <div>
                 <h3 style={{ fontSize: 18, marginBottom: 6 }}>Generated CSS Tokens</h3>

@@ -11,7 +11,7 @@ export { ConcentricBox, useConcentricRadius, type ConcentricBoxProps } from "./p
 export { GlassSurface, type GlassSurfaceProps } from "./primitives/GlassSurface";
 export { ScrollEdgeArea, type ScrollEdgeAreaProps } from "./primitives/ScrollEdgeArea";
 
-// Complete 49-Component Zero-Dependency M3 + macOS 27 React Suite (50+ Building Blocks)
+// Accessible macOS 27 Liquid Glass React Component Suite
 export { Accordion, type AccordionItem, type AccordionProps } from "./components/Accordion";
 export { Alert, type AlertProps, type AlertTone } from "./components/Alert";
 export { Avatar, AvatarGroup, type AvatarProps } from "./components/Avatar";
