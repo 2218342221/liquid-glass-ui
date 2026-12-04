@@ -119,15 +119,13 @@ function InteractiveNavDrawer() {
 function InteractiveBreadcrumb() {
   const { toast } = useToast();
   return (
-    <GlassSurface elevation="pill" style={{ padding: "8px 14px" }}>
-      <Breadcrumb
-        items={[
-          { id: "home", label: "Design System", onClick: () => toast("Clicked Design System") },
-          { id: "comp", label: "Components", onClick: () => toast("Clicked Components") },
-          { id: "cur", label: "Breadcrumb" },
-        ]}
-      />
-    </GlassSurface>
+    <Breadcrumb
+      items={[
+        { id: "home", label: "Design System", onClick: () => toast("Clicked Design System") },
+        { id: "comp", label: "Components", onClick: () => toast("Clicked Components") },
+        { id: "cur", label: "Breadcrumb" },
+      ]}
+    />
   );
 }
 

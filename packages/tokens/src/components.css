@@ -426,11 +426,13 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 3px 9px;
+  padding: 4px 10px;
   border-radius: var(--lg-radius-pill);
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 11.5px;
+  font-weight: 550;
   background: var(--lg-control-fill);
+  border: 1px solid var(--lg-border-subtle);
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, calc(var(--lg-specular) * 0.28));
   color: var(--lg-text-primary);
 }
 
@@ -1023,15 +1025,15 @@
 /* ---------- NavigationRail & NavigationDrawer (Apple macOS 27 Floating Liquid Glass) ---------- */
 .lg-nav-rail {
   position: relative;
-  width: 74px;
+  width: 88px;
   flex-shrink: 0;
   height: calc(100% - 28px);
   margin: 14px 0 14px 14px;
-  border-radius: 36px;
+  border-radius: 34px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 12px 6px;
+  padding: 12px 8px;
   gap: 10px;
   background: var(--lg-glass-pill);
   backdrop-filter: blur(var(--lg-blur)) saturate(calc(var(--lg-sat) + 18%));
@@ -1070,7 +1072,7 @@
   position: absolute;
   left: 50%;
   top: 0;
-  width: 58px;
+  width: 72px;
   border-radius: 18px;
   background: var(--lg-thumb-bg);
   box-shadow:
@@ -1094,22 +1096,23 @@
 .lg-nav-rail-item {
   position: relative;
   z-index: 1;
-  width: 58px;
+  width: 72px;
   min-height: 50px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
-  padding: 6px 2px;
+  gap: 4px;
+  padding: 6px 4px;
   border: none;
   border-radius: 18px;
   background: transparent;
   color: var(--lg-text-secondary);
   cursor: pointer;
   font-family: inherit;
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 500;
+  white-space: nowrap;
   letter-spacing: -0.01em;
   transition: color 0.18s ease, background 0.16s ease, transform 0.16s var(--lg-spring-snappy);
 }
@@ -1492,35 +1495,58 @@
 .lg-alert[data-tone="warning"] .lg-alert-icon { background: rgba(255, 159, 10, 0.18); color: #ff9f0a; }
 .lg-alert[data-tone="danger"] .lg-alert-icon { background: rgba(255, 69, 58, 0.18); color: #ff5c52; }
 
-/* ---------- Breadcrumb ---------- */
+/* ---------- Breadcrumb (macOS 27 Finder Floating Glass Path Pill) ---------- */
 .lg-breadcrumb {
+  position: relative;
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 3px;
+  min-height: 32px;
+  padding: 3px 10px;
+  border-radius: var(--lg-radius-pill);
+  background: var(--lg-glass-pill);
+  backdrop-filter: blur(calc(var(--lg-blur) * 0.8)) saturate(calc(var(--lg-sat) + 15%));
+  -webkit-backdrop-filter: blur(calc(var(--lg-blur) * 0.8)) saturate(calc(var(--lg-sat) + 15%));
+  box-shadow: var(--lg-shadow-sm), var(--lg-inner-rim);
   font-size: 12.5px;
   color: var(--lg-text-secondary);
+}
+
+.lg-breadcrumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: var(--lg-fresnel-rim);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
 }
 
 .lg-breadcrumb-btn {
   border: none;
   background: transparent;
-  padding: 3px 7px;
-  border-radius: 7px;
+  padding: 4px 9px;
+  border-radius: var(--lg-radius-pill);
   color: inherit;
   font-family: inherit;
   font-size: inherit;
+  font-weight: 500;
   cursor: pointer;
   transition: background 0.14s ease, color 0.14s ease;
 }
 
 .lg-breadcrumb-btn:hover {
-  background: var(--lg-control-fill);
+  background: var(--lg-control-hover);
   color: var(--lg-text-primary);
 }
 
 .lg-breadcrumb-current {
-  padding: 3px 7px;
+  padding: 4px 9px;
   font-weight: 600;
   color: var(--lg-text-primary);
 }

@@ -557,8 +557,11 @@ export const BASE_COMPONENTS: ReadonlyArray<ComponentDoc> = [
     stageBg: "stage-bg-tahoe",
     bullets: ["Smooth parabolic magnification as cursor glides horizontally", "Icons automatically switch to smoked obsidian glass badges in Dark Mode", "Running indicator dots and floating glass tooltips"],
     anatomy: [
-      { num: 1, label: "24px Liquid Glass capsule tray with Fresnel rim", visual: <Badge tone="accent">lens enabled</Badge> },
-      { num: 2, label: "Adaptive squircle icon tiles", visual: <Badge>Parabolic Scale</Badge> },
+      {
+        num: 1,
+        label: "24px Liquid Glass capsule tray with Fresnel rim and adaptive squircle icons",
+        visual: <InteractiveDockDemo />,
+      },
     ],
     code: `import { Dock } from "@liquid-glass/react";\n\n<Dock items={[{ id: "app", label: "Studio", icon: <Icon />, background: "linear-gradient(...)" }]} />`,
     specs: [{ token: "height", value: "66px", role: "Floating Dock tray height" }],
@@ -744,8 +747,30 @@ export const BASE_COMPONENTS: ReadonlyArray<ComponentDoc> = [
     stageBg: "stage-bg-tahoe",
     bullets: ["Spring-animated sliding glass thumb with transient droplet brightness swell", "Full ArrowLeft / ArrowRight roving keyboard support", "Automatically re-measures on window resize"],
     anatomy: [
-      { num: 1, label: "Translucent capsule track", visual: <Badge>role=&quot;tablist&quot;</Badge> },
-      { num: 2, label: "Spring morphing active glass thumb", visual: <Badge tone="accent">Droplet Physics</Badge> },
+      {
+        num: 1,
+        label: "Translucent capsule track (role=\"tablist\")",
+        visual: (
+          <div className="lg-segmented" style={{ pointerEvents: "none" }}>
+            <span className="lg-segmented-item">Overview</span>
+            <span className="lg-segmented-item">Specs</span>
+          </div>
+        ),
+      },
+      {
+        num: 2,
+        label: "Spring morphing liquid glass thumb with top specular highlight",
+        visual: (
+          <div style={{ padding: "5px 16px", borderRadius: 9999, background: "var(--lg-thumb-bg)", boxShadow: "0 4px 14px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.65)", fontSize: 12.5, fontWeight: 600 }}>
+            Liquid Glass
+          </div>
+        ),
+      },
+      {
+        num: 3,
+        label: "Complete interactive capsule switcher",
+        visual: <InteractiveSegmented />,
+      },
     ],
     code: `import { SegmentedControl } from "@liquid-glass/react";\n\n<SegmentedControl value={mode} onChange={setMode} options={[{ value: "light", label: "Light" }, { value: "dark", label: "Dark" }]} />`,
     specs: [
@@ -800,7 +825,13 @@ export const BASE_COMPONENTS: ReadonlyArray<ComponentDoc> = [
     summary: "Full-width capsule pill tab bar for switching structured documentation or content sections.",
     stageBg: "stage-bg-aurora",
     bullets: ["Used right here across every Component page (Overview / Specs / Guidelines / Accessibility)", "Equal-width flexible pill items with accent highlight"],
-    anatomy: [{ num: 1, label: "Full-width 40px pill tab rail", visual: <Badge tone="accent">role=&quot;tablist&quot;</Badge> }],
+    anatomy: [
+      {
+        num: 1,
+        label: "Full-width capsule tab bar with gliding glass indicator",
+        visual: <InteractiveTabs />,
+      },
+    ],
     code: `import { Tabs } from "@liquid-glass/react";\n\n<Tabs value={tab} onChange={setTab} items={[{ id: "overview", label: "Overview" }, { id: "specs", label: "Specs" }]} />`,
     specs: [{ token: "tab height", value: "40px", role: "Comfortable desktop click target" }],
     doText: "Use Tabs for peer views of the same subject (like Overview, Specs, Guidelines, Accessibility).",

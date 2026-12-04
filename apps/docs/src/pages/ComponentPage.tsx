@@ -132,7 +132,14 @@ export function ComponentDetailPage({
               <section id="sec-principles">
                 <ul className="m3-bullets">
                   {doc.bullets.map((b, i) => (
-                    <li key={i}>{b}</li>
+                    <li key={i}>
+                      <span className="m3-bullet-icon" aria-hidden="true">
+                        <svg viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M2.8 7.3l2.7 2.7 5.7-6" />
+                        </svg>
+                      </span>
+                      <span>{b}</span>
+                    </li>
                   ))}
                 </ul>
               </section>
@@ -248,7 +255,7 @@ export function ComponentDetailPage({
 
         <aside className="m3-toc" aria-label="On this page">
           <div className="m3-toc-label">On this page</div>
-          <strong style={{ fontSize: 14, marginBottom: 4 }}>{doc.name}</strong>
+          <div className="m3-toc-title">{doc.name}</div>
           {tab === "overview" ? (
             <>
               <a href="#sec-principles">Key principles</a>
@@ -257,7 +264,7 @@ export function ComponentDetailPage({
               <a href="#sec-resources">Availability &amp; resources</a>
             </>
           ) : (
-            <span style={{ fontSize: 12.5, color: "var(--site-text-3)" }}>Viewing {tab} specification</span>
+            <span style={{ fontSize: 12.5, color: "var(--lg-text-tertiary)", padding: "4px 8px" }}>Viewing {tab} specification</span>
           )}
         </aside>
       </div>
