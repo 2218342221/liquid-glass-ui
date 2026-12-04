@@ -1,0 +1,19 @@
+{
+  "name": "liquid-glass-ui",
+  "version": "0.1.0",
+  "private": true,
+  "description": "macOS 27 Liquid Glass Design System & React UI Library",
+  "scripts": {
+    "dev": "pnpm --filter @liquid-glass/docs dev",
+    "build": "pnpm --filter @liquid-glass/tokens build && pnpm --filter @liquid-glass/react build && pnpm --filter @liquid-glass/docs build",
+    "typecheck": "pnpm -r typecheck",
+    "clean": "pnpm -r clean"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  }
+}
