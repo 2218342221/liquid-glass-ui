@@ -244,18 +244,26 @@ export function ComponentDetailPage({ doc }: { doc: ComponentDoc }) {
               <h2 className="m3-section-title">Usage guidelines</h2>
               <div className="m3-dodont-grid">
                 <div className="m3-guideline-card">
-                  <div className="m3-guideline-bar do" />
-                  <div style={{ padding: 22 }}>
-                    <Badge tone="success" style={{ marginBottom: 10 }}>Do</Badge>
-                    <p style={{ fontSize: 14, lineHeight: 1.6, color: "var(--site-text-2)" }}>{doc.doText}</p>
+                  <div className="m3-guideline-head">
+                    <span className="m3-guideline-icon do" aria-hidden="true">
+                      <svg viewBox="0 0 14 14" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M2.6 7.4l2.8 2.8 6-6.2" />
+                      </svg>
+                    </span>
+                    <span>Do</span>
                   </div>
+                  <p style={{ fontSize: 14, lineHeight: 1.6, color: "var(--site-text-2)" }}>{doc.doText}</p>
                 </div>
                 <div className="m3-guideline-card">
-                  <div className="m3-guideline-bar dont" />
-                  <div style={{ padding: 22 }}>
-                    <Badge style={{ marginBottom: 10, background: "rgba(255,69,58,0.18)", color: "#ff5c52" }}>Don&apos;t</Badge>
-                    <p style={{ fontSize: 14, lineHeight: 1.6, color: "var(--site-text-2)" }}>{doc.dontText}</p>
+                  <div className="m3-guideline-head">
+                    <span className="m3-guideline-icon dont" aria-hidden="true">
+                      <svg viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                        <path d="M3.2 3.2l7.6 7.6M10.8 3.2l-7.6 7.6" />
+                      </svg>
+                    </span>
+                    <span>Don&apos;t</span>
                   </div>
+                  <p style={{ fontSize: 14, lineHeight: 1.6, color: "var(--site-text-2)" }}>{doc.dontText}</p>
                 </div>
               </div>
             </section>

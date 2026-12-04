@@ -634,7 +634,7 @@ body,
   color: var(--site-text);
 }
 
-/* Do / Don't Guideline Cards */
+/* Do / Don't Guideline Cards (Clean Uniform Contour — Zero Single-Side Color Stripes) */
 .m3-dodont-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -644,18 +644,41 @@ body,
 
 .m3-guideline-card {
   border-radius: 20px;
-  overflow: hidden;
+  padding: 24px;
   border: 1px solid var(--site-border);
   background: var(--site-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.m3-guideline-bar {
-  height: 5px;
-  width: 100%;
+.m3-guideline-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--site-text);
 }
 
-.m3-guideline-bar.do { background: #34c759; }
-.m3-guideline-bar.dont { background: #ff453a; }
+.m3-guideline-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.m3-guideline-icon.do {
+  background: rgba(52, 199, 89, 0.16);
+  color: #34c759;
+}
+
+.m3-guideline-icon.dont {
+  background: rgba(255, 69, 58, 0.16);
+  color: #ff5c52;
+}
 
 .m3-code-box {
   font-family: var(--lg-font-mono);
