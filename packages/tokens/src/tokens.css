@@ -13,9 +13,9 @@
 
   /* Optical Parameters (Live-Tunable via LiquidGlassProvider) */
   --lg-blur: 28px;
-  --lg-sat: 190%;
-  --lg-opacity: 0.46;
-  --lg-specular: 0.72;
+  --lg-sat: 205%;
+  --lg-opacity: 0.34;
+  --lg-specular: 0.88;
   --lg-accent: #007aff;
   --lg-accent-rgb: 0, 122, 255;
 
@@ -28,46 +28,51 @@
   --lg-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
   --lg-font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Light Mode Palette */
-  --lg-text-primary: #141417;
-  --lg-text-secondary: rgba(20, 20, 23, 0.64);
-  --lg-text-tertiary: rgba(20, 20, 23, 0.42);
+  /* Light Mode Palette — True Crystal macOS 27 Liquid Glass */
+  --lg-text-primary: #11131a;
+  --lg-text-secondary: rgba(17, 19, 26, 0.68);
+  --lg-text-tertiary: rgba(17, 19, 26, 0.45);
   --lg-glass-bg: rgba(255, 255, 255, var(--lg-opacity));
-  --lg-glass-elevated: rgba(255, 255, 255, calc(var(--lg-opacity) + 0.04));
-  --lg-glass-recessed: rgba(255, 255, 255, calc(var(--lg-opacity) * 0.46));
-  --lg-glass-pill: rgba(255, 255, 255, calc(var(--lg-opacity) + 0.03));
-  --lg-glass-clear: rgba(255, 255, 255, 0.22);
-  --lg-border-subtle: rgba(255, 255, 255, 0.42);
-  --lg-hairline: rgba(15, 23, 42, 0.09);
+  --lg-glass-elevated: rgba(255, 255, 255, calc(var(--lg-opacity) + 0.1));
+  --lg-glass-recessed: rgba(255, 255, 255, calc(var(--lg-opacity) * 0.56));
+  --lg-glass-pill: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, calc(var(--lg-opacity) + 0.08)) 0%,
+    rgba(244, 249, 255, calc(var(--lg-opacity) - 0.06)) 100%
+  );
+  --lg-glass-clear: rgba(255, 255, 255, 0.2);
+  --lg-border-subtle: rgba(255, 255, 255, 0.68);
+  --lg-hairline: rgba(20, 44, 96, 0.13);
 
-  /* Directional 135deg Fresnel Specular Rim */
+  /* Directional 135deg Refractive Glass Bevel Rim (Bright White Entry + Cool Refractive Exit) */
   --lg-fresnel-rim: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.88) 0%,
-    rgba(255, 255, 255, 0.32) 26%,
-    rgba(255, 255, 255, 0.08) 52%,
-    rgba(255, 255, 255, 0.22) 78%,
-    rgba(255, 255, 255, 0.62) 100%
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(255, 255, 255, 0.52) 26%,
+    rgba(120, 155, 220, 0.22) 52%,
+    rgba(255, 255, 255, 0.48) 78%,
+    rgba(255, 255, 255, 0.88) 100%
   );
 
   --lg-shadow:
-    0 24px 64px rgba(10, 18, 36, 0.2),
-    0 6px 20px rgba(10, 18, 36, 0.09),
+    0 22px 58px rgba(24, 52, 118, 0.14),
+    0 6px 18px rgba(18, 42, 96, 0.08),
     0 0 0 0.5px var(--lg-hairline);
   --lg-shadow-sm:
-    0 6px 20px rgba(10, 18, 36, 0.11),
+    0 8px 24px rgba(24, 52, 118, 0.12),
+    0 2px 6px rgba(18, 42, 96, 0.06),
     0 0 0 0.5px var(--lg-hairline);
   --lg-inner-rim:
-    inset 0 1px 0.5px rgba(255, 255, 255, var(--lg-specular)),
-    inset 0 -1px 0.5px rgba(255, 255, 255, calc(var(--lg-specular) * 0.26)),
-    inset 1px 0 0.5px rgba(255, 255, 255, calc(var(--lg-specular) * 0.42));
+    inset 0 1.5px 1px rgba(255, 255, 255, var(--lg-specular)),
+    inset 0 -1.5px 1px rgba(105, 140, 210, 0.2),
+    inset 1.5px 0 1px rgba(255, 255, 255, calc(var(--lg-specular) * 0.72));
 
-  --lg-control-fill: rgba(15, 23, 42, 0.065);
-  --lg-control-hover: rgba(15, 23, 42, 0.11);
-  --lg-divider: rgba(15, 23, 42, 0.085);
-  --lg-scroll-veil: linear-gradient(to bottom, rgba(255, 255, 255, 0.16) 0%, transparent 100%);
-  --lg-specular-glow: rgba(255, 255, 255, calc(var(--lg-specular) * 0.34));
-  --lg-thumb-bg: rgba(255, 255, 255, 0.86);
+  --lg-control-fill: rgba(18, 40, 88, 0.065);
+  --lg-control-hover: rgba(18, 40, 88, 0.11);
+  --lg-divider: rgba(18, 40, 88, 0.09);
+  --lg-scroll-veil: linear-gradient(to bottom, rgba(240, 246, 255, 0.28) 0%, transparent 100%);
+  --lg-specular-glow: rgba(255, 255, 255, calc(var(--lg-specular) * 0.48));
+  --lg-thumb-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 251, 255, 0.78) 100%);
 }
 
 /* Dark Mode — Obsidian Smoked Liquid Glass */
@@ -75,7 +80,7 @@
   --lg-text-primary: #f5f5f7;
   --lg-text-secondary: rgba(245, 245, 247, 0.68);
   --lg-text-tertiary: rgba(245, 245, 247, 0.42);
-  --lg-glass-bg: rgba(18, 20, 26, calc(var(--lg-opacity) + 0.16));
+  --lg-glass-bg: rgba(18, 20, 26, calc(var(--lg-opacity) + 0.28));
   --lg-glass-elevated: rgba(255, 255, 255, 0.065);
   --lg-glass-recessed: rgba(8, 10, 16, 0.36);
   --lg-glass-pill: rgba(34, 38, 48, 0.66);
@@ -114,7 +119,7 @@
   --lg-text-primary: #f6f8ff;
   --lg-text-secondary: rgba(232, 241, 255, 0.74);
   --lg-text-tertiary: rgba(214, 230, 255, 0.46);
-  --lg-glass-bg: color-mix(in srgb, var(--lg-accent) 18%, rgba(14, 20, 36, calc(var(--lg-opacity) + 0.12)));
+  --lg-glass-bg: color-mix(in srgb, var(--lg-accent) 18%, rgba(14, 20, 36, calc(var(--lg-opacity) + 0.24)));
   --lg-glass-elevated: color-mix(in srgb, var(--lg-accent) 16%, rgba(255, 255, 255, 0.07));
   --lg-glass-recessed: color-mix(in srgb, var(--lg-accent) 10%, rgba(10, 15, 28, 0.38));
   --lg-glass-pill: color-mix(in srgb, var(--lg-accent) 24%, rgba(20, 28, 50, 0.68));

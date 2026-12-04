@@ -13,9 +13,9 @@ export interface LiquidOpticalConfig {
 
 export const DEFAULT_OPTICAL_CONFIG: LiquidOpticalConfig = {
   blur: 28,
-  saturation: 190,
-  opacity: 0.46,
-  specular: 0.72,
+  saturation: 205,
+  opacity: 0.34,
+  specular: 0.88,
   windowRadius: 26,
   accent: "#007aff",
 };

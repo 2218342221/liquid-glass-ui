@@ -950,8 +950,27 @@
   gap: 4px;
   padding: 5px;
   border-radius: var(--lg-radius-pill);
-  background: var(--lg-glass-elevated);
-  border: 1px solid var(--lg-border-subtle);
+  background: var(--lg-glass-pill);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  box-shadow: var(--lg-shadow-sm), var(--lg-inner-rim);
+}
+
+.lg-tabs-bar::after,
+.lg-segmented::after,
+.lg-btn-group::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  z-index: 20;
+  background: var(--lg-fresnel-rim);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
 }
 
 .lg-tabs-indicator {
@@ -1760,14 +1779,15 @@
 .lg-fab:active { transform: scale(0.95); }
 
 .lg-btn-group {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  padding: 3px;
-  gap: 2px;
+  padding: 4px;
+  gap: 3px;
   border-radius: var(--lg-radius-pill);
   background: var(--lg-glass-pill);
-  backdrop-filter: blur(calc(var(--lg-blur) * 0.85)) saturate(calc(var(--lg-sat) + 18%));
-  -webkit-backdrop-filter: blur(calc(var(--lg-blur) * 0.85)) saturate(calc(var(--lg-sat) + 18%));
+  backdrop-filter: blur(calc(var(--lg-blur) * 0.85)) saturate(calc(var(--lg-sat) + 20%));
+  -webkit-backdrop-filter: blur(calc(var(--lg-blur) * 0.85)) saturate(calc(var(--lg-sat) + 20%));
   box-shadow: var(--lg-shadow-sm), var(--lg-inner-rim);
 }
 
