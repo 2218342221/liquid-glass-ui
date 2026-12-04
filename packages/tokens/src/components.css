@@ -375,6 +375,7 @@
 
 /* ---------- SearchPill ---------- */
 .lg-search-pill {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -417,9 +418,11 @@
   position: relative;
   border-radius: var(--lg-radius, var(--lg-radius-card));
   padding: 16px;
-  background: var(--lg-glass-elevated);
-  border: 1px solid var(--lg-border-subtle);
-  box-shadow: 0 6px 20px rgba(10, 18, 36, 0.08), inset 0 1px 0.5px rgba(255, 255, 255, calc(var(--lg-specular) * 0.45));
+  background: var(--lg-glass-bg);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  border: none;
+  box-shadow: var(--lg-shadow-sm), var(--lg-inner-rim);
 }
 
 .lg-badge {
@@ -603,13 +606,16 @@
 
 /* ---------- FloatingSidebar & FloatingToolbar ---------- */
 .lg-sidebar {
+  position: relative;
   display: flex;
   flex-direction: column;
   padding: 12px 10px;
   border-radius: var(--lg-radius, 16px);
   background: var(--lg-glass-recessed);
-  border: 1px solid var(--lg-border-subtle);
-  box-shadow: 0 6px 20px rgba(10, 18, 36, 0.08), inset 0 1px 0.5px rgba(255, 255, 255, calc(var(--lg-specular) * 0.35));
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  border: none;
+  box-shadow: var(--lg-shadow-sm), var(--lg-inner-rim);
 }
 
 .lg-sidebar-label {
@@ -773,9 +779,11 @@
   height: 38px;
   padding: 0 13px;
   border-radius: 12px;
-  background: var(--lg-glass-elevated);
+  background: var(--lg-glass-recessed);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
   border: 1px solid var(--lg-border-subtle);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.12), inset 0 -1px 0.5px rgba(255, 255, 255, 0.22);
   transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
@@ -865,20 +873,24 @@
 
 /* ---------- Chip ---------- */
 .lg-chip {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   height: 30px;
   padding: 0 12px;
   border-radius: var(--lg-radius-pill);
-  border: 1px solid var(--lg-border-subtle);
-  background: var(--lg-glass-elevated);
+  border: none;
+  background: var(--lg-glass-pill);
+  backdrop-filter: blur(calc(var(--lg-blur) * 0.75)) saturate(var(--lg-sat));
+  -webkit-backdrop-filter: blur(calc(var(--lg-blur) * 0.75)) saturate(var(--lg-sat));
+  box-shadow: var(--lg-shadow-sm), var(--lg-inner-rim);
   color: var(--lg-text-primary);
   font-family: inherit;
   font-size: 12.5px;
   font-weight: 500;
   cursor: pointer;
-  transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s var(--lg-spring-snappy);
+  transition: background 0.16s ease, transform 0.16s var(--lg-spring-snappy);
 }
 
 .lg-chip:hover { background: var(--lg-control-hover); }
@@ -958,7 +970,17 @@
 
 .lg-tabs-bar::after,
 .lg-segmented::after,
-.lg-btn-group::after {
+.lg-btn-group::after,
+.lg-alert::after,
+.lg-card::after,
+.lg-accordion-item::after,
+.lg-list::after,
+.lg-sidebar::after,
+.lg-chip::after,
+.lg-pagination::after,
+.lg-stepper::after,
+.lg-search-pill::after,
+.lg-tooltip-bubble::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1453,7 +1475,10 @@
   padding: 0 13px;
   border-radius: 12px;
   border: 1px solid var(--lg-border-subtle);
-  background: var(--lg-glass-elevated);
+  background: var(--lg-glass-recessed);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1), inset 0 -1px 0.5px rgba(255, 255, 255, 0.2);
   color: var(--lg-text-primary);
   font-family: inherit;
   font-size: 13.5px;
@@ -1490,9 +1515,13 @@
 }
 
 .lg-accordion-item {
-  border-radius: 16px;
-  border: 1px solid var(--lg-border-subtle);
-  background: var(--lg-glass-elevated);
+  position: relative;
+  border-radius: 18px;
+  border: none;
+  background: var(--lg-glass-bg);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  box-shadow: var(--lg-shadow-sm), var(--lg-inner-rim);
   overflow: hidden;
 }
 
@@ -1568,30 +1597,60 @@
   margin-left: -10px;
 }
 
-/* ---------- Alert (Clean Uniform Contour — No Single-Side Stripe) ---------- */
+/* ---------- Alert (macOS 27 Optical Tinted Liquid Glass Callout — Zero Flat Borders/Stripes) ---------- */
 .lg-alert {
+  position: relative;
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  padding: 14px 16px;
-  border-radius: 16px;
-  border: 1px solid var(--lg-border-subtle);
-  background: var(--lg-glass-elevated);
+  gap: 13px;
+  padding: 16px 18px;
+  border-radius: 20px;
+  border: none;
+  background: var(--lg-glass-bg);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  box-shadow: var(--lg-shadow-sm), var(--lg-inner-rim);
+  overflow: hidden;
+}
+
+.lg-alert[data-tone="info"] {
+  background:
+    radial-gradient(62% 95% at 0% 10%, rgba(var(--lg-accent-rgb), 0.16) 0%, transparent 66%),
+    var(--lg-glass-bg);
+}
+
+.lg-alert[data-tone="success"] {
+  background:
+    radial-gradient(62% 95% at 0% 10%, rgba(52, 199, 89, 0.17) 0%, transparent 66%),
+    var(--lg-glass-bg);
+}
+
+.lg-alert[data-tone="warning"] {
+  background:
+    radial-gradient(62% 95% at 0% 10%, rgba(255, 159, 10, 0.17) 0%, transparent 66%),
+    var(--lg-glass-bg);
+}
+
+.lg-alert[data-tone="danger"] {
+  background:
+    radial-gradient(62% 95% at 0% 10%, rgba(255, 69, 58, 0.17) 0%, transparent 66%),
+    var(--lg-glass-bg);
 }
 
 .lg-alert-icon {
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   display: grid;
   place-items: center;
   flex-shrink: 0;
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.42), 0 3px 10px rgba(0, 0, 0, 0.14);
 }
 
-.lg-alert[data-tone="info"] .lg-alert-icon { background: rgba(var(--lg-accent-rgb), 0.18); color: var(--lg-accent); }
-.lg-alert[data-tone="success"] .lg-alert-icon { background: rgba(52, 199, 89, 0.18); color: #34c759; }
-.lg-alert[data-tone="warning"] .lg-alert-icon { background: rgba(255, 159, 10, 0.18); color: #ff9f0a; }
-.lg-alert[data-tone="danger"] .lg-alert-icon { background: rgba(255, 69, 58, 0.18); color: #ff5c52; }
+.lg-alert[data-tone="info"] .lg-alert-icon { background: rgba(var(--lg-accent-rgb), 0.22); color: var(--lg-accent); }
+.lg-alert[data-tone="success"] .lg-alert-icon { background: rgba(52, 199, 89, 0.22); color: #34c759; }
+.lg-alert[data-tone="warning"] .lg-alert-icon { background: rgba(255, 159, 10, 0.22); color: #ff9f0a; }
+.lg-alert[data-tone="danger"] .lg-alert-icon { background: rgba(255, 69, 58, 0.22); color: #ff5c52; }
 
 /* ---------- Breadcrumb (macOS 27 Finder Floating Glass Path Pill) ---------- */
 .lg-breadcrumb {
@@ -1805,11 +1864,15 @@
 
 /* ---------- List & ListItem (macOS Settings / M3 Grouped Lists) ---------- */
 .lg-list {
+  position: relative;
   display: flex;
   flex-direction: column;
-  border-radius: var(--lg-radius, 18px);
-  background: var(--lg-glass-elevated);
-  border: 1px solid var(--lg-border-subtle);
+  border-radius: var(--lg-radius, 20px);
+  background: var(--lg-glass-bg);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  box-shadow: var(--lg-shadow-sm), var(--lg-inner-rim);
+  border: none;
   overflow: hidden;
 }
 
@@ -1923,7 +1986,10 @@
   padding: 11px 13px;
   border-radius: 14px;
   border: 1px solid var(--lg-border-subtle);
-  background: var(--lg-glass-elevated);
+  background: var(--lg-glass-recessed);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.12), inset 0 -1px 0.5px rgba(255, 255, 255, 0.2);
   color: var(--lg-text-primary);
   font-family: inherit;
   font-size: 13.5px;
@@ -2024,12 +2090,15 @@
 
 /* ---------- Pagination & Stepper ---------- */
 .lg-pagination {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 4px;
   padding: 4px;
   border-radius: var(--lg-radius-pill);
   background: var(--lg-glass-pill);
+  backdrop-filter: blur(calc(var(--lg-blur) * 0.85)) saturate(calc(var(--lg-sat) + 18%));
+  -webkit-backdrop-filter: blur(calc(var(--lg-blur) * 0.85)) saturate(calc(var(--lg-sat) + 18%));
   box-shadow: var(--lg-shadow-sm), var(--lg-inner-rim);
 }
 
@@ -2058,6 +2127,7 @@
 }
 
 .lg-stepper {
+  position: relative;
   display: inline-flex;
   align-items: center;
   height: 34px;
@@ -2065,6 +2135,8 @@
   gap: 2px;
   border-radius: var(--lg-radius-pill);
   background: var(--lg-glass-pill);
+  backdrop-filter: blur(calc(var(--lg-blur) * 0.85)) saturate(calc(var(--lg-sat) + 18%));
+  -webkit-backdrop-filter: blur(calc(var(--lg-blur) * 0.85)) saturate(calc(var(--lg-sat) + 18%));
   box-shadow: var(--lg-shadow-sm), var(--lg-inner-rim);
 }
 

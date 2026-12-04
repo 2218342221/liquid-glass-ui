@@ -228,14 +228,31 @@ body,
   backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
   -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
   box-shadow: var(--lg-shadow-sm), var(--lg-inner-rim);
-  border: 1px solid var(--lg-border-subtle);
+  border: none;
   cursor: pointer;
   text-align: left;
   color: inherit;
   font-family: inherit;
   display: flex;
   flex-direction: column;
-  transition: transform 0.22s var(--lg-spring-snappy), border-color 0.2s ease, box-shadow 0.22s ease;
+  transition: transform 0.22s var(--lg-spring-snappy), box-shadow 0.22s ease;
+}
+
+.m3-editorial-card::after,
+.m3-bullets::after,
+.m3-legend::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  z-index: 20;
+  background: var(--lg-fresnel-rim);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
 }
 
 .m3-editorial-card:hover {
@@ -358,7 +375,7 @@ body,
   backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
   -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
   box-shadow: var(--lg-shadow-sm), var(--lg-inner-rim);
-  border: 1px solid var(--lg-border-subtle);
+  border: none;
   overflow: hidden;
   font-size: 14px;
   line-height: 1.55;
@@ -459,6 +476,7 @@ body,
 }
 
 .m3-legend {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -469,7 +487,7 @@ body,
   backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
   -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
   box-shadow: var(--lg-shadow-sm), var(--lg-inner-rim);
-  border: 1px solid var(--lg-border-subtle);
+  border: none;
   font-size: 13.5px;
   color: var(--lg-text-secondary);
 }
