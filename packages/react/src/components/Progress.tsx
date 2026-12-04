@@ -1,13 +1,14 @@
 import React from "react";
 
 export interface ProgressProps {
-  value: number;
+  value?: number;
   max?: number;
+  indeterminate?: boolean;
   label?: string;
   className?: string;
 }
 
-export function Progress({ value, max = 100, label, className }: ProgressProps) {
+export function Progress({ value = 0, max = 100, indeterminate = false, label, className }: ProgressProps) {
   const pct = Math.max(0, Math.min(100, (value / (max || 1)) * 100));
 
   return (
@@ -16,10 +17,13 @@ export function Progress({ value, max = 100, label, className }: ProgressProps) 
       aria-label={label}
       aria-valuemin={0}
       aria-valuemax={max}
-      aria-valuenow={value}
+      aria-valuenow={indeterminate ? undefined : value}
       className={className ? `lg-progress-track ${className}` : "lg-progress-track"}
     >
-      <div className="lg-progress-bar" style={{ width: `${pct}%` }} />
+      <div
+        className={indeterminate ? "lg-progress-bar lg-progress-indeterminate" : "lg-progress-bar"}
+        style={indeterminate ? undefined : { width: `${pct}%` }}
+      />
     </div>
   );
 }

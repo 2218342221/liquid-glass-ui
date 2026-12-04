@@ -47,7 +47,7 @@ export function App() {
       <section className="m3-hero-split">
         <div className="m3-hero-text">
           <h1>Get started</h1>
-          <p>Install @liquid-glass/react and @liquid-glass/tokens to build macOS 27 Liquid Glass web applications with 34 zero-dependency React components.</p>
+          <p>Install @liquid-glass/react and @liquid-glass/tokens to build macOS 27 Liquid Glass web applications with 46 zero-dependency React components.</p>
           <div style={{ display: "flex", gap: 10 }}>
             <Button
               variant="primary"
@@ -284,7 +284,7 @@ export function MaterialStudioPage() {
               </div>
               <CodeBlock title={`tokens.${theme}.css`} language="css" code={cssOut} onCopy={() => toast("Copied CSS design tokens")} />
               <Alert tone="info" title="Live Sync Active">
-                Every slider adjusts root CSS variables immediately — navigate across all 34 components to see your custom glass recipe live.
+                Every slider adjusts root CSS variables immediately — navigate across all 46 components to see your custom glass recipe live.
               </Alert>
             </div>
             <div style={{ display: "flex", gap: 10 }}>

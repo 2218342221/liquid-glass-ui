@@ -3,9 +3,10 @@ import React from "react";
 export interface ChipProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   selected?: boolean;
   leadingIcon?: React.ReactNode;
+  onRemove?: () => void;
 }
 
-export function Chip({ selected = false, leadingIcon, className, type = "button", children, ...rest }: ChipProps) {
+export function Chip({ selected = false, leadingIcon, onRemove, className, type = "button", children, ...rest }: ChipProps) {
   return (
     <button
       type={type}
@@ -15,7 +16,21 @@ export function Chip({ selected = false, leadingIcon, className, type = "button"
       {...rest}
     >
       {leadingIcon}
-      {children}
+      <span>{children}</span>
+      {onRemove && (
+        <span
+          role="button"
+          tabIndex={0}
+          aria-label="Remove"
+          className="lg-chip-remove"
+          onClick={(e) => {
+            e.stopPropagation();
+            onRemove();
+          }}
+        >
+          ✕
+        </span>
+      )}
     </button>
   );
 }

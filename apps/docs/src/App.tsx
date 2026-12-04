@@ -72,18 +72,18 @@ function DocsShell() {
     toast(`Switched theme: ${next}`);
   };
 
-  const drawerSections: ReadonlyArray<NavigationDrawerSection> = useMemo(
-    () => [
+  const drawerSections: ReadonlyArray<NavigationDrawerSection> = useMemo(() => {
+    const categories = ["Actions", "Selection", "Containment", "Navigation", "Overlays", "Communication"] as const;
+    return [
       {
         items: [{ id: "overview", label: "Components overview", badge: String(COMPONENT_CATALOG.length) }],
       },
-      {
-        title: `All ${COMPONENT_CATALOG.length} Components`,
-        items: COMPONENT_CATALOG.map((c) => ({ id: c.id, label: c.name })),
-      },
-    ],
-    []
-  );
+      ...categories.map((cat) => ({
+        title: cat,
+        items: COMPONENT_CATALOG.filter((c) => c.category === cat).map((c) => ({ id: c.id, label: c.name })),
+      })),
+    ];
+  }, []);
 
   const commands: ReadonlyArray<CommandItem> = useMemo(
     () => [

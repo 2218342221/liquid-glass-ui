@@ -36,7 +36,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               Get started
             </Button>
             <Button variant="glass" size="lg" onClick={() => onNavigate("components", "buttons")}>
-              Explore 34 components
+              Explore 46 components
             </Button>
           </div>
         </div>
@@ -104,9 +104,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </GlassSurface>
             </div>
             <div className="m3-card-body">
-              <div className="m3-card-meta">Components · 34 Ready · 100% Dogfooded</div>
-              <h3>Zero-dependency React 19 component kit</h3>
-              <p>Complete accessible implementations for Navigation Rail &amp; Drawer, Table, CodeBlock, Sheet, Select, Accordion, Buttons, Badges, Segmented Controls, Dialogs, Dock, and Form Controls.</p>
+              <div className="m3-card-meta">Components · 46 Ready · M3 + macOS 27 Complete</div>
+              <h3>Complete M3 &amp; macOS 27 React 19 suite</h3>
+              <p>Every Material 3 Web component plus macOS 27 desktop chrome — Buttons, FAB, IconButton, DatePicker, List, Menu, Window, MenuBar, Dock, Table, Sheet, Select, Accordion, and more.</p>
             </div>
           </button>
 
