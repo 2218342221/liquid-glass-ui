@@ -1,14 +1,26 @@
 import React, { useMemo, useRef, useState } from "react";
 import {
+  Button,
   CommandPalette,
   ContextMenu,
   LiquidGlassProvider,
+  NavigationDrawer,
+  NavigationRail,
+  SegmentedControl,
+  Select,
+  Sheet,
+  Switch,
   ToastProvider,
+  Tooltip,
   useLiquidGlass,
   useToast,
+  WALLPAPER_PRESETS,
   type CommandItem,
   type ContextMenuItem,
   type LiquidTheme,
+  type LiquidWallpaper,
+  type NavigationDrawerSection,
+  type NavigationRailItem,
 } from "@liquid-glass/react";
 import { COMPONENT_CATALOG } from "./data/catalog";
 import { ComponentDetailPage, ComponentsOverviewPage } from "./pages/ComponentPage";
@@ -18,13 +30,25 @@ import { FoundationsPage, GetStartedPage, MaterialStudioPage, StylesPage } from 
 type SectionId = "home" | "get-started" | "foundations" | "styles" | "components" | "studio";
 
 function DocsShell() {
-  const { theme, setTheme, reducedTransparency, setReducedTransparency } = useLiquidGlass();
+  const {
+    theme,
+    setTheme,
+    wallpaper,
+    setWallpaper,
+    reducedTransparency,
+    setReducedTransparency,
+    lensEnabled,
+    setLensEnabled,
+    specularEnabled,
+    setSpecularEnabled,
+  } = useLiquidGlass();
   const { toast } = useToast();
   const mainRef = useRef<HTMLDivElement | null>(null);
 
   const [section, setSection] = useState<SectionId>("home");
   const [activeCompId, setActiveCompId] = useState<string>("overview");
   const [cmdOpen, setCmdOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
 
   const scrollTop = () => mainRef.current?.scrollTo({ top: 0, behavior: "smooth" });
 
@@ -48,6 +72,19 @@ function DocsShell() {
     toast(`Switched theme: ${next}`);
   };
 
+  const drawerSections: ReadonlyArray<NavigationDrawerSection> = useMemo(
+    () => [
+      {
+        items: [{ id: "overview", label: "Components overview", badge: String(COMPONENT_CATALOG.length) }],
+      },
+      {
+        title: `All ${COMPONENT_CATALOG.length} Components`,
+        items: COMPONENT_CATALOG.map((c) => ({ id: c.id, label: c.name })),
+      },
+    ],
+    []
+  );
+
   const commands: ReadonlyArray<CommandItem> = useMemo(
     () => [
       { id: "home", label: "Home — Liquid Glass 27", hint: "Section", onSelect: () => navigate("home") },
@@ -55,6 +92,7 @@ function DocsShell() {
       { id: "found", label: "Foundations — Concentric Geometry", hint: "Section", onSelect: () => navigate("foundations") },
       { id: "styles", label: "Styles — Optical Material Tokens", hint: "Section", onSelect: () => navigate("styles") },
       { id: "studio", label: "Material Studio — Live Theme Builder", hint: "Tool", onSelect: () => navigate("studio") },
+      { id: "settings", label: "Open Optical Settings Sheet", hint: "Sheet", onSelect: () => setSettingsOpen(true) },
       { id: "theme-dark", label: "Theme: Dark Obsidian Glass", hint: "Appearance", onSelect: () => setTheme("dark") },
       { id: "theme-light", label: "Theme: Light Liquid Glass", hint: "Appearance", onSelect: () => setTheme("light") },
       { id: "theme-tinted", label: "Theme: Tinted Chromatic Glass", hint: "Appearance", onSelect: () => setTheme("tinted") },
@@ -71,6 +109,7 @@ function DocsShell() {
 
   const contextItems: ReadonlyArray<ContextMenuItem> = [
     { id: "c-search", label: "Search Docs & Components", shortcut: "⌘K", onSelect: () => setCmdOpen(true) },
+    { id: "c-settings", label: "Optical Settings Sheet", onSelect: () => setSettingsOpen(true) },
     { id: "c-studio", label: "Open Material Studio", onSelect: () => navigate("studio") },
     { id: "sep1", separator: true },
     { id: "c-dark", label: "Dark Obsidian Theme", onSelect: () => setTheme("dark") },
@@ -78,7 +117,7 @@ function DocsShell() {
     { id: "c-tinted", label: "Tinted Glass Theme", onSelect: () => setTheme("tinted") },
   ];
 
-  const railItems: ReadonlyArray<{ id: SectionId; label: string; icon: React.ReactNode }> = [
+  const railItems: ReadonlyArray<NavigationRailItem> = [
     {
       id: "home",
       label: "Home",
@@ -114,92 +153,58 @@ function DocsShell() {
   return (
     <ContextMenu items={contextItems}>
       <div className="m3-shell">
-        {/* Far-Left 82px Navigation Rail (Exact M3 Pattern) */}
-        <aside className="m3-rail" aria-label="Primary navigation">
-          <button
-            type="button"
-            className="m3-rail-search"
-            title="Search docs & components (⌘K)"
-            aria-label="Search"
-            onClick={() => setCmdOpen(true)}
-          >
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-              <circle cx="11" cy="11" r="7" />
-              <path d="M20 20l-3.5-3.5" />
-            </svg>
-          </button>
-
-          <nav className="m3-rail-nav">
-            {railItems.map((item) => (
+        {/* Dogfooded @liquid-glass/react NavigationRail */}
+        <NavigationRail
+          items={railItems}
+          activeId={section}
+          onSelect={(id) => navigate(id, id === "components" ? activeCompId : undefined)}
+          topSlot={
+            <Tooltip content="Spotlight Search (⌘K)">
               <button
-                key={item.id}
                 type="button"
-                className="m3-rail-item"
-                data-active={section === item.id ? "true" : "false"}
-                onClick={() => navigate(item.id, item.id === "components" ? activeCompId : undefined)}
+                className="m3-rail-search"
+                aria-label="Search"
+                onClick={() => setCmdOpen(true)}
               >
-                <span className="m3-rail-pill">{item.icon}</span>
-                <span>{item.label}</span>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="M20 20l-3.5-3.5" />
+                </svg>
               </button>
-            ))}
-          </nav>
+            </Tooltip>
+          }
+          footerSlot={
+            <>
+              <Tooltip content="Optical Settings Sheet">
+                <Button variant="glass" iconOnly aria-label="Optical settings" onClick={() => setSettingsOpen(true)}>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.9">
+                    <path d="M4 8h16M4 16h16" />
+                    <circle cx="9" cy="8" r="2" fill="currentColor" />
+                    <circle cx="15" cy="16" r="2" fill="currentColor" />
+                  </svg>
+                </Button>
+              </Tooltip>
+              <Tooltip content={`Theme: ${theme}`}>
+                <Button variant="glass" iconOnly aria-label="Switch theme" onClick={cycleTheme}>
+                  {theme === "light" ? (
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.9"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
+                  ) : (
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.9"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+                  )}
+                </Button>
+              </Tooltip>
+            </>
+          }
+        />
 
-          <div className="m3-rail-footer">
-            <button
-              type="button"
-              className="m3-rail-circle"
-              title={`Reduced Transparency: ${reducedTransparency ? "ON" : "OFF"}`}
-              aria-label="Toggle reduced transparency"
-              onClick={() => {
-                setReducedTransparency(!reducedTransparency);
-                toast(!reducedTransparency ? "Reduced Transparency: ON" : "Liquid Glass Transparency: ON");
-              }}
-            >
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.9">
-                <rect x="4" y="4" width="16" height="16" rx="4" />
-                <path d="M4 12h16" />
-              </svg>
-            </button>
-            <button
-              type="button"
-              className="m3-rail-circle"
-              title={`Appearance: ${theme} (Click to switch Light / Dark / Tinted)`}
-              aria-label="Switch appearance theme"
-              onClick={cycleTheme}
-            >
-              {theme === "light" ? (
-                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.9"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
-              ) : (
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.9"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
-              )}
-            </button>
-          </div>
-        </aside>
-
-        {/* Secondary Component Drawer (Opens seamlessly when in Components, matching M3 Screenshot 3!) */}
+        {/* Dogfooded @liquid-glass/react NavigationDrawer */}
         {section === "components" && (
-          <aside className="m3-drawer" aria-label="Components list">
-            <button
-              type="button"
-              className="m3-drawer-item"
-              data-active={activeCompId === "overview" ? "true" : "false"}
-              onClick={() => navigate("components", "overview")}
-            >
-              <span>Components overview</span>
-            </button>
-            <div className="m3-drawer-group">All {COMPONENT_CATALOG.length} Components</div>
-            {COMPONENT_CATALOG.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                className="m3-drawer-item"
-                data-active={activeCompId === item.id ? "true" : "false"}
-                onClick={() => navigate("components", item.id)}
-              >
-                <span>{item.name}</span>
-              </button>
-            ))}
-          </aside>
+          <NavigationDrawer
+            sections={drawerSections}
+            activeId={activeCompId}
+            onSelect={(id) => navigate("components", id)}
+            ariaLabel="Components navigation"
+          />
         )}
 
         {/* Main Editorial Reading & Showcase Canvas */}
@@ -211,11 +216,45 @@ function DocsShell() {
           {section === "studio" && <MaterialStudioPage />}
           {section === "components" &&
             (activeComponent ? (
-              <ComponentDetailPage doc={activeComponent} />
+              <ComponentDetailPage doc={activeComponent} onNavigate={navigate} />
             ) : (
               <ComponentsOverviewPage onSelectComponent={(id) => navigate("components", id)} />
             ))}
         </main>
+
+        {/* Dogfooded @liquid-glass/react Sheet for Live Optical Controls */}
+        <Sheet
+          open={settingsOpen}
+          onOpenChange={setSettingsOpen}
+          side="right"
+          title="Optical System Settings"
+          description="Live global settings controlled by LiquidGlassProvider."
+          footer={<Button variant="primary" onClick={() => setSettingsOpen(false)}>Done</Button>}
+        >
+          <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+            <div>
+              <div style={{ fontSize: 12.5, fontWeight: 600, marginBottom: 8, color: "var(--lg-text-secondary)" }}>Appearance Theme</div>
+              <SegmentedControl<LiquidTheme>
+                value={theme}
+                onChange={setTheme}
+                options={[
+                  { value: "dark", label: "Dark" },
+                  { value: "light", label: "Light" },
+                  { value: "tinted", label: "Tinted" },
+                ]}
+              />
+            </div>
+            <Select<Exclude<LiquidWallpaper, "none">>
+              label="Stage Wallpaper Preset"
+              value={wallpaper === "none" ? "tahoe" : wallpaper}
+              onChange={(w) => setWallpaper(w)}
+              options={WALLPAPER_PRESETS.map((wp) => ({ value: wp.id, label: wp.name, hint: wp.subtitle }))}
+            />
+            <Switch label="Reduced Transparency (A11y)" checked={reducedTransparency} onCheckedChange={setReducedTransparency} />
+            <Switch label="SVG Convex Lens Refraction" checked={lensEnabled} onCheckedChange={setLensEnabled} />
+            <Switch label="Cursor Specular Glint" checked={specularEnabled} onCheckedChange={setSpecularEnabled} />
+          </div>
+        </Sheet>
 
         <CommandPalette open={cmdOpen} onOpenChange={setCmdOpen} items={commands} />
       </div>

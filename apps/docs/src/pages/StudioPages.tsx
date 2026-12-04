@@ -1,14 +1,18 @@
 import React, { useMemo, useState } from "react";
 import {
   ACCENT_PRESETS,
+  Accordion,
+  Alert,
   Badge,
   Button,
+  CodeBlock,
   ConcentricBox,
   formatTokensCss,
   GlassSurface,
   SegmentedControl,
   Slider,
   Switch,
+  Table,
   useLiquidGlass,
   useToast,
   WALLPAPER_PRESETS,
@@ -43,7 +47,7 @@ export function App() {
       <section className="m3-hero-split">
         <div className="m3-hero-text">
           <h1>Get started</h1>
-          <p>Install @liquid-glass/react and @liquid-glass/tokens to build macOS 27 Liquid Glass web applications in minutes.</p>
+          <p>Install @liquid-glass/react and @liquid-glass/tokens to build macOS 27 Liquid Glass web applications with 34 zero-dependency React components.</p>
           <div style={{ display: "flex", gap: 10 }}>
             <Button
               variant="primary"
@@ -57,16 +61,34 @@ export function App() {
           </div>
         </div>
         <div className="m3-hero-stage stage-bg-pacific">
-          <GlassSurface radius={22} specular style={{ padding: 22, width: "100%", maxWidth: 420 }}>
-            <Badge tone="accent" style={{ marginBottom: 10 }}>Terminal</Badge>
-            <pre className="m3-code-box" style={{ fontSize: 12 }}>{`$ ${installCmd}\n\n# Start local docs & playground\n$ pnpm dev`}</pre>
-          </GlassSurface>
+          <div style={{ width: "100%", maxWidth: 440 }}>
+            <CodeBlock title="Terminal" language="bash" code={`$ ${installCmd}\n\n# Start interactive docs & playground\n$ pnpm dev`} />
+          </div>
         </div>
       </section>
 
       <section className="m3-section">
         <h2 className="m3-section-title">Quick start integration</h2>
-        <pre className="m3-code-box">{usageCode}</pre>
+        <CodeBlock title="App.tsx" code={usageCode} onCopy={() => toast("Copied App.tsx example")} />
+      </section>
+
+      <section className="m3-section">
+        <h2 className="m3-section-title">Frequently asked questions</h2>
+        <Accordion
+          defaultOpenIds={["dogfood"]}
+          items={[
+            {
+              id: "dogfood",
+              title: "Is this documentation website itself built with @liquid-glass/react?",
+              content: "Yes — NavigationRail, NavigationDrawer, Breadcrumb, Tabs, Table, CodeBlock, Alert, Sheet, CommandPalette, ContextMenu, Tooltip, and all live playgrounds are 100% dogfooded from @liquid-glass/react.",
+            },
+            {
+              id: "ssr",
+              title: "Does it work with Next.js App Router, Vite, and Tailwind CSS?",
+              content: "Yes. All styling relies on pure CSS Variables with zero CSS-in-JS runtime, making it seamlessly compatible with Next.js, Remix, Vite, and Tailwind CSS v4.",
+            },
+          ]}
+        />
       </section>
     </div>
   );
@@ -118,6 +140,14 @@ export function FoundationsPage() {
 }
 
 export function StylesPage() {
+  const tokenRows = [
+    { token: "--lg-blur", val: "28px", purpose: "Backdrop optical blur radius" },
+    { token: "--lg-sat", val: "190%", purpose: "High-saturation color transmission through glass" },
+    { token: "--lg-fresnel-rim", val: "135deg gradient", purpose: "Directional 1px masked specular light entry/exit rim" },
+    { token: "--lg-spring-snappy", val: "cubic-bezier(0.22, 1.28, 0.36, 1)", purpose: "Spring curve for popovers, switches, and segmented pills" },
+    { token: "--lg-radius-window", val: "26px", purpose: "Root window concentric corner radius" },
+  ];
+
   return (
     <div className="m3-container">
       <section className="m3-hero-split">
@@ -139,24 +169,14 @@ export function StylesPage() {
 
       <section className="m3-section">
         <h2 className="m3-section-title">Design Token Reference</h2>
-        <div className="m3-table-wrap">
-          <table className="m3-table">
-            <thead>
-              <tr>
-                <th>CSS Token</th>
-                <th>Default Value</th>
-                <th>Purpose</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><code>--lg-blur</code></td><td><code>28px</code></td><td>Backdrop optical blur radius</td></tr>
-              <tr><td><code>--lg-sat</code></td><td><code>190%</code></td><td>High-saturation color transmission through glass</td></tr>
-              <tr><td><code>--lg-fresnel-rim</code></td><td><code>135deg gradient</code></td><td>Directional 1px masked specular light entry/exit rim</td></tr>
-              <tr><td><code>--lg-spring-snappy</code></td><td><code>cubic-bezier(0.22, 1.28, 0.36, 1)</code></td><td>Spring curve for popovers, switches, and segmented pills</td></tr>
-              <tr><td><code>--lg-radius-window</code></td><td><code>26px</code></td><td>Root window concentric corner radius</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <Table
+          rows={tokenRows}
+          columns={[
+            { key: "t", header: "CSS Token", render: (r) => <code>{r.token}</code> },
+            { key: "v", header: "Default Value", render: (r) => <code>{r.val}</code> },
+            { key: "p", header: "Purpose", render: (r) => r.purpose },
+          ]}
+        />
       </section>
     </div>
   );
@@ -257,21 +277,17 @@ export function MaterialStudioPage() {
           </div>
 
           <div className="m3-editorial-card" style={{ cursor: "default", padding: 26, justifyContent: "space-between", gap: 16 }}>
-            <div>
-              <h3 style={{ fontSize: 18, marginBottom: 6 }}>Generated CSS Tokens</h3>
-              <p style={{ fontSize: 13, color: "var(--site-text-2)", marginBottom: 14 }}>Paste into your global stylesheet to theme your entire React app.</p>
-              <pre className="m3-code-box">{cssOut}</pre>
+            <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+              <div>
+                <h3 style={{ fontSize: 18, marginBottom: 6 }}>Generated CSS Tokens</h3>
+                <p style={{ fontSize: 13, color: "var(--site-text-2)" }}>Paste into your global stylesheet to theme your entire React app.</p>
+              </div>
+              <CodeBlock title={`tokens.${theme}.css`} language="css" code={cssOut} onCopy={() => toast("Copied CSS design tokens")} />
+              <Alert tone="info" title="Live Sync Active">
+                Every slider adjusts root CSS variables immediately — navigate across all 34 components to see your custom glass recipe live.
+              </Alert>
             </div>
             <div style={{ display: "flex", gap: 10 }}>
-              <Button
-                variant="primary"
-                onClick={() => {
-                  navigator.clipboard?.writeText(cssOut).catch(() => {});
-                  toast("Copied CSS design tokens");
-                }}
-              >
-                Copy CSS Tokens
-              </Button>
               <Button
                 variant="glass"
                 onClick={() => {

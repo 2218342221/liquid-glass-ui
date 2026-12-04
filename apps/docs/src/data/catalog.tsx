@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { EXTRA_COMPONENTS } from "./catalogExtra";
 import {
   Badge,
   Button,
@@ -287,7 +288,7 @@ const DEFAULT_A11Y: A11yRow[] = [
   { keyOrAttr: "prefers-reduced-transparency", behavior: "Automatically falls back to high-contrast opaque substrates" },
 ];
 
-export const COMPONENT_CATALOG: ReadonlyArray<ComponentDoc> = [
+export const BASE_COMPONENTS: ReadonlyArray<ComponentDoc> = [
   {
     id: "badges",
     name: "Badges",
@@ -839,3 +840,7 @@ export const COMPONENT_CATALOG: ReadonlyArray<ComponentDoc> = [
     renderPlayground: () => <Tooltip content="Fresnel specular edge active"><Button variant="glass">Hover for Glass Tooltip</Button></Tooltip>,
   },
 ];
+
+export const COMPONENT_CATALOG: ReadonlyArray<ComponentDoc> = [...BASE_COMPONENTS, ...EXTRA_COMPONENTS].sort((a, b) =>
+  a.name.localeCompare(b.name)
+);

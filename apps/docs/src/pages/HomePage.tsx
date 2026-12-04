@@ -36,7 +36,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               Get started
             </Button>
             <Button variant="glass" size="lg" onClick={() => onNavigate("components", "buttons")}>
-              Explore 23 components
+              Explore 34 components
             </Button>
           </div>
         </div>
@@ -104,9 +104,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </GlassSurface>
             </div>
             <div className="m3-card-body">
-              <div className="m3-card-meta">Components · 23 Ready</div>
+              <div className="m3-card-meta">Components · 34 Ready · 100% Dogfooded</div>
               <h3>Zero-dependency React 19 component kit</h3>
-              <p>Complete accessible implementations for Buttons, Badges, Segmented Controls, Dialogs, Popovers, Command Palette, Dock, and Form Controls.</p>
+              <p>Complete accessible implementations for Navigation Rail &amp; Drawer, Table, CodeBlock, Sheet, Select, Accordion, Buttons, Badges, Segmented Controls, Dialogs, Dock, and Form Controls.</p>
             </div>
           </button>
 
